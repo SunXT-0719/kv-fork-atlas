@@ -1,0 +1,114 @@
+[
+  {
+    "query": "How many two-token children fit for 1024 vs 1023?",
+    "expected": "capacity",
+    "top": "capacity",
+    "match": "partial",
+    "hits": 2,
+    "selected": null
+  },
+  {
+    "query": "prefix alignment 26 13",
+    "expected": "capacity",
+    "top": "capacity",
+    "match": "all",
+    "hits": 1,
+    "selected": "capacity"
+  },
+  {
+    "query": "One continuation grows by one token",
+    "expected": "ragged",
+    "top": "ragged",
+    "match": "all",
+    "hits": 1,
+    "selected": "ragged"
+  },
+  {
+    "query": "ragged 18 batch budget",
+    "expected": "ragged",
+    "top": "ragged",
+    "match": "all",
+    "hits": 1,
+    "selected": "ragged"
+  },
+  {
+    "query": "BF16 dense slots 33-token request",
+    "expected": "padding",
+    "top": "padding",
+    "match": "all",
+    "hits": 1,
+    "selected": "padding"
+  },
+  {
+    "query": "quantized page larger",
+    "expected": "padding",
+    "top": "padding",
+    "match": "all",
+    "hits": 1,
+    "selected": "padding"
+  },
+  {
+    "query": "Do I charge for a fork that never writes?",
+    "expected": "ownership",
+    "top": "ownership",
+    "match": "partial",
+    "hits": 2,
+    "selected": null
+  },
+  {
+    "query": "idle copy private tail",
+    "expected": "ownership",
+    "top": "ownership",
+    "match": "all",
+    "hits": 1,
+    "selected": "ownership"
+  },
+  {
+    "query": "scale bias overhead",
+    "expected": "affine",
+    "top": "affine",
+    "match": "all",
+    "hits": 1,
+    "selected": "affine"
+  },
+  {
+    "query": "Why do 8-bit pages take more than 2 MiB?",
+    "expected": "affine",
+    "top": "capacity",
+    "match": "partial",
+    "hits": 4,
+    "selected": null
+  },
+  {
+    "query": "Is my GPU safe from OOM?",
+    "expected": "limits",
+    "top": "limits",
+    "match": "partial",
+    "hits": 1,
+    "selected": null
+  },
+  {
+    "query": "weights swapping throughput",
+    "expected": "limits",
+    "top": "limits",
+    "match": "all",
+    "hits": 1,
+    "selected": "limits"
+  },
+  {
+    "query": "speculative decoding acceptance probability",
+    "expected": null,
+    "top": null,
+    "match": "none",
+    "hits": 0,
+    "selected": null
+  },
+  {
+    "query": "PyTorch checkpoint shard order",
+    "expected": null,
+    "top": "ownership",
+    "match": "partial",
+    "hits": 1,
+    "selected": null
+  }
+]

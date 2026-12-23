@@ -1,0 +1,9 @@
+{
+  "version": "knolo-verified-answer-v1",
+  "bundleSha256": "sha256-90d95bb3dabc0585a5d87d5e8dc634df9e2c75f268bddef14424e448b1ec6238",
+  "pack": {
+    "byteSha256": "861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4",
+    "stateRoot": "sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574",
+    "reference": "sunxt-0719/kv-fork-atlas@1.0.0"
+  }
+}

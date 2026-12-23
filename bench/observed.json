@@ -1,0 +1,3592 @@
+{
+  "scope": "unique evaluated tensor payload",
+  "mlx": "0.32.4",
+  "gpu": "Apple M2 Pro",
+  "os": "macOS 26.7.3",
+  "seed": 678,
+  "page": 64,
+  "layers": 32,
+  "heads": 4,
+  "headDim": 128,
+  "group": 32,
+  "components": [
+    "K",
+    "V"
+  ],
+  "rows": [
+    {
+      "case": "edge-16-1023-4",
+      "format": "bf16",
+      "prefix": 1023,
+      "parent": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "branches": [
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            16,
+            17
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            18,
+            19
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            20,
+            21
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            22,
+            23
+          ]
+        }
+      ],
+      "physicalPages": 24,
+      "copiedTails": 4,
+      "componentLayout": [
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            128
+          ],
+          "dtype": "bfloat16",
+          "bytes": 4194304
+        }
+      ],
+      "parentBytes": 67108864,
+      "tensorBytes": 100663296
+    },
+    {
+      "case": "edge-16-1023-5",
+      "format": "bf16",
+      "prefix": 1023,
+      "parent": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "branches": [
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            16,
+            17
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            18,
+            19
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            20,
+            21
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            22,
+            23
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            24,
+            25
+          ]
+        }
+      ],
+      "physicalPages": 26,
+      "copiedTails": 5,
+      "componentLayout": [
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            128
+          ],
+          "dtype": "bfloat16",
+          "bytes": 4194304
+        }
+      ],
+      "parentBytes": 67108864,
+      "tensorBytes": 109051904
+    },
+    {
+      "case": "edge-16-1024-8",
+      "format": "bf16",
+      "prefix": 1024,
+      "parent": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "branches": [
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            16
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            17
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            18
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            19
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            20
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            21
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            22
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            23
+          ]
+        }
+      ],
+      "physicalPages": 24,
+      "copiedTails": 0,
+      "componentLayout": [
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            128
+          ],
+          "dtype": "bfloat16",
+          "bytes": 4194304
+        }
+      ],
+      "parentBytes": 67108864,
+      "tensorBytes": 100663296
+    },
+    {
+      "case": "edge-16-1024-9",
+      "format": "bf16",
+      "prefix": 1024,
+      "parent": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "branches": [
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            16
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            17
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            18
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            19
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            20
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            21
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            22
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            23
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            24
+          ]
+        }
+      ],
+      "physicalPages": 25,
+      "copiedTails": 0,
+      "componentLayout": [
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            128
+          ],
+          "dtype": "bfloat16",
+          "bytes": 4194304
+        }
+      ],
+      "parentBytes": 67108864,
+      "tensorBytes": 104857600
+    },
+    {
+      "case": "edge-8-1023-13",
+      "format": "q8",
+      "prefix": 1023,
+      "parent": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "branches": [
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            16,
+            17
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            18,
+            19
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            20,
+            21
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            22,
+            23
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            24,
+            25
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            26,
+            27
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            28,
+            29
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            30,
+            31
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            32,
+            33
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            34,
+            35
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            36,
+            37
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            38,
+            39
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            40,
+            41
+          ]
+        }
+      ],
+      "physicalPages": 42,
+      "copiedTails": 13,
+      "componentLayout": [
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            32
+          ],
+          "dtype": "uint32",
+          "bytes": 2097152
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        }
+      ],
+      "parentBytes": 37748736,
+      "tensorBytes": 99090432
+    },
+    {
+      "case": "edge-8-1023-14",
+      "format": "q8",
+      "prefix": 1023,
+      "parent": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "branches": [
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            16,
+            17
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            18,
+            19
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            20,
+            21
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            22,
+            23
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            24,
+            25
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            26,
+            27
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            28,
+            29
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            30,
+            31
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            32,
+            33
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            34,
+            35
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            36,
+            37
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            38,
+            39
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            40,
+            41
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            42,
+            43
+          ]
+        }
+      ],
+      "physicalPages": 44,
+      "copiedTails": 14,
+      "componentLayout": [
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            32
+          ],
+          "dtype": "uint32",
+          "bytes": 2097152
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        }
+      ],
+      "parentBytes": 37748736,
+      "tensorBytes": 103809024
+    },
+    {
+      "case": "edge-8-1024-26",
+      "format": "q8",
+      "prefix": 1024,
+      "parent": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "branches": [
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            16
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            17
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            18
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            19
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            20
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            21
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            22
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            23
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            24
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            25
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            26
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            27
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            28
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            29
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            30
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            31
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            32
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            33
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            34
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            35
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            36
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            37
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            38
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            39
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            40
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            41
+          ]
+        }
+      ],
+      "physicalPages": 42,
+      "copiedTails": 0,
+      "componentLayout": [
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            32
+          ],
+          "dtype": "uint32",
+          "bytes": 2097152
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        }
+      ],
+      "parentBytes": 37748736,
+      "tensorBytes": 99090432
+    },
+    {
+      "case": "edge-8-1024-27",
+      "format": "q8",
+      "prefix": 1024,
+      "parent": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "branches": [
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            16
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            17
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            18
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            19
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            20
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            21
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            22
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            23
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            24
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            25
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            26
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            27
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            28
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            29
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            30
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            31
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            32
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            33
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            34
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            35
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            36
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            37
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            38
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            39
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            40
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            41
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            42
+          ]
+        }
+      ],
+      "physicalPages": 43,
+      "copiedTails": 0,
+      "componentLayout": [
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            32
+          ],
+          "dtype": "uint32",
+          "bytes": 2097152
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        }
+      ],
+      "parentBytes": 37748736,
+      "tensorBytes": 101449728
+    },
+    {
+      "case": "edge-4-1023-30",
+      "format": "q4",
+      "prefix": 1023,
+      "parent": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "branches": [
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            16,
+            17
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            18,
+            19
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            20,
+            21
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            22,
+            23
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            24,
+            25
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            26,
+            27
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            28,
+            29
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            30,
+            31
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            32,
+            33
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            34,
+            35
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            36,
+            37
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            38,
+            39
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            40,
+            41
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            42,
+            43
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            44,
+            45
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            46,
+            47
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            48,
+            49
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            50,
+            51
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            52,
+            53
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            54,
+            55
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            56,
+            57
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            58,
+            59
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            60,
+            61
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            62,
+            63
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            64,
+            65
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            66,
+            67
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            68,
+            69
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            70,
+            71
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            72,
+            73
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            74,
+            75
+          ]
+        }
+      ],
+      "physicalPages": 76,
+      "copiedTails": 30,
+      "componentLayout": [
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            16
+          ],
+          "dtype": "uint32",
+          "bytes": 1048576
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        }
+      ],
+      "parentBytes": 20971520,
+      "tensorBytes": 99614720
+    },
+    {
+      "case": "edge-4-1023-31",
+      "format": "q4",
+      "prefix": 1023,
+      "parent": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "branches": [
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            16,
+            17
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            18,
+            19
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            20,
+            21
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            22,
+            23
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            24,
+            25
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            26,
+            27
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            28,
+            29
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            30,
+            31
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            32,
+            33
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            34,
+            35
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            36,
+            37
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            38,
+            39
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            40,
+            41
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            42,
+            43
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            44,
+            45
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            46,
+            47
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            48,
+            49
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            50,
+            51
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            52,
+            53
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            54,
+            55
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            56,
+            57
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            58,
+            59
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            60,
+            61
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            62,
+            63
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            64,
+            65
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            66,
+            67
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            68,
+            69
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            70,
+            71
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            72,
+            73
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            74,
+            75
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            76,
+            77
+          ]
+        }
+      ],
+      "physicalPages": 78,
+      "copiedTails": 31,
+      "componentLayout": [
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            16
+          ],
+          "dtype": "uint32",
+          "bytes": 1048576
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        }
+      ],
+      "parentBytes": 20971520,
+      "tensorBytes": 102236160
+    },
+    {
+      "case": "edge-4-1024-60",
+      "format": "q4",
+      "prefix": 1024,
+      "parent": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "branches": [
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            16
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            17
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            18
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            19
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            20
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            21
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            22
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            23
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            24
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            25
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            26
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            27
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            28
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            29
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            30
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            31
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            32
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            33
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            34
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            35
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            36
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            37
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            38
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            39
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            40
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            41
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            42
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            43
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            44
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            45
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            46
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            47
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            48
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            49
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            50
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            51
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            52
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            53
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            54
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            55
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            56
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            57
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            58
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            59
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            60
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            61
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            62
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            63
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            64
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            65
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            66
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            67
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            68
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            69
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            70
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            71
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            72
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            73
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            74
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            75
+          ]
+        }
+      ],
+      "physicalPages": 76,
+      "copiedTails": 0,
+      "componentLayout": [
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            16
+          ],
+          "dtype": "uint32",
+          "bytes": 1048576
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        }
+      ],
+      "parentBytes": 20971520,
+      "tensorBytes": 99614720
+    },
+    {
+      "case": "edge-4-1024-61",
+      "format": "q4",
+      "prefix": 1024,
+      "parent": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "branches": [
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            16
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            17
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            18
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            19
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            20
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            21
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            22
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            23
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            24
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            25
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            26
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            27
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            28
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            29
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            30
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            31
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            32
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            33
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            34
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            35
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            36
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            37
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            38
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            39
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            40
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            41
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            42
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            43
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            44
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            45
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            46
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            47
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            48
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            49
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            50
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            51
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            52
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            53
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            54
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            55
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            56
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            57
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            58
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            59
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            60
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            61
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            62
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            63
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            64
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            65
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            66
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            67
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            68
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            69
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            70
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            71
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            72
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            73
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            74
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            75
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 16,
+          "private": [
+            76
+          ]
+        }
+      ],
+      "physicalPages": 77,
+      "copiedTails": 0,
+      "componentLayout": [
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            16
+          ],
+          "dtype": "uint32",
+          "bytes": 1048576
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        }
+      ],
+      "parentBytes": 20971520,
+      "tensorBytes": 100925440
+    },
+    {
+      "case": "mixed-fits",
+      "format": "q8",
+      "prefix": 1023,
+      "parent": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "branches": [
+        {
+          "newTokens": 1,
+          "shared": 15,
+          "private": [
+            16
+          ]
+        },
+        {
+          "newTokens": 1,
+          "shared": 15,
+          "private": [
+            17
+          ]
+        },
+        {
+          "newTokens": 1,
+          "shared": 15,
+          "private": [
+            18
+          ]
+        },
+        {
+          "newTokens": 1,
+          "shared": 15,
+          "private": [
+            19
+          ]
+        },
+        {
+          "newTokens": 1,
+          "shared": 15,
+          "private": [
+            20
+          ]
+        },
+        {
+          "newTokens": 1,
+          "shared": 15,
+          "private": [
+            21
+          ]
+        },
+        {
+          "newTokens": 1,
+          "shared": 15,
+          "private": [
+            22
+          ]
+        },
+        {
+          "newTokens": 1,
+          "shared": 15,
+          "private": [
+            23
+          ]
+        },
+        {
+          "newTokens": 1,
+          "shared": 15,
+          "private": [
+            24
+          ]
+        },
+        {
+          "newTokens": 1,
+          "shared": 15,
+          "private": [
+            25
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            26,
+            27
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            28,
+            29
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            30,
+            31
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            32,
+            33
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            34,
+            35
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            36,
+            37
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            38,
+            39
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            40,
+            41
+          ]
+        }
+      ],
+      "physicalPages": 42,
+      "copiedTails": 18,
+      "componentLayout": [
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            32
+          ],
+          "dtype": "uint32",
+          "bytes": 2097152
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        }
+      ],
+      "parentBytes": 37748736,
+      "tensorBytes": 99090432
+    },
+    {
+      "case": "mixed-over",
+      "format": "q8",
+      "prefix": 1023,
+      "parent": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "branches": [
+        {
+          "newTokens": 1,
+          "shared": 15,
+          "private": [
+            16
+          ]
+        },
+        {
+          "newTokens": 1,
+          "shared": 15,
+          "private": [
+            17
+          ]
+        },
+        {
+          "newTokens": 1,
+          "shared": 15,
+          "private": [
+            18
+          ]
+        },
+        {
+          "newTokens": 1,
+          "shared": 15,
+          "private": [
+            19
+          ]
+        },
+        {
+          "newTokens": 1,
+          "shared": 15,
+          "private": [
+            20
+          ]
+        },
+        {
+          "newTokens": 1,
+          "shared": 15,
+          "private": [
+            21
+          ]
+        },
+        {
+          "newTokens": 1,
+          "shared": 15,
+          "private": [
+            22
+          ]
+        },
+        {
+          "newTokens": 1,
+          "shared": 15,
+          "private": [
+            23
+          ]
+        },
+        {
+          "newTokens": 1,
+          "shared": 15,
+          "private": [
+            24
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            25,
+            26
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            27,
+            28
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            29,
+            30
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            31,
+            32
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            33,
+            34
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            35,
+            36
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            37,
+            38
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            39,
+            40
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            41,
+            42
+          ]
+        }
+      ],
+      "physicalPages": 43,
+      "copiedTails": 18,
+      "componentLayout": [
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            32
+          ],
+          "dtype": "uint32",
+          "bytes": 2097152
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        }
+      ],
+      "parentBytes": 37748736,
+      "tensorBytes": 101449728
+    },
+    {
+      "case": "empty-forks",
+      "format": "q8",
+      "prefix": 1023,
+      "parent": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "branches": [
+        {
+          "newTokens": 0,
+          "shared": 16,
+          "private": []
+        },
+        {
+          "newTokens": 0,
+          "shared": 16,
+          "private": []
+        },
+        {
+          "newTokens": 1,
+          "shared": 15,
+          "private": [
+            16
+          ]
+        },
+        {
+          "newTokens": 2,
+          "shared": 15,
+          "private": [
+            17,
+            18
+          ]
+        },
+        {
+          "newTokens": 65,
+          "shared": 15,
+          "private": [
+            19,
+            20
+          ]
+        },
+        {
+          "newTokens": 66,
+          "shared": 15,
+          "private": [
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "physicalPages": 24,
+      "copiedTails": 4,
+      "componentLayout": [
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            32
+          ],
+          "dtype": "uint32",
+          "bytes": 2097152
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        }
+      ],
+      "parentBytes": 37748736,
+      "tensorBytes": 56623104
+    },
+    {
+      "case": "padding-33",
+      "format": "q8",
+      "prefix": 0,
+      "parent": [],
+      "branches": [
+        {
+          "newTokens": 33,
+          "shared": 0,
+          "private": [
+            0
+          ]
+        }
+      ],
+      "physicalPages": 1,
+      "copiedTails": 0,
+      "componentLayout": [
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            32
+          ],
+          "dtype": "uint32",
+          "bytes": 2097152
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        }
+      ],
+      "parentBytes": 0,
+      "tensorBytes": 2359296
+    },
+    {
+      "case": "padding-36",
+      "format": "q8",
+      "prefix": 0,
+      "parent": [],
+      "branches": [
+        {
+          "newTokens": 36,
+          "shared": 0,
+          "private": [
+            0
+          ]
+        }
+      ],
+      "physicalPages": 1,
+      "copiedTails": 0,
+      "componentLayout": [
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            32
+          ],
+          "dtype": "uint32",
+          "bytes": 2097152
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        }
+      ],
+      "parentBytes": 0,
+      "tensorBytes": 2359296
+    },
+    {
+      "case": "padding-37",
+      "format": "q8",
+      "prefix": 0,
+      "parent": [],
+      "branches": [
+        {
+          "newTokens": 37,
+          "shared": 0,
+          "private": [
+            0
+          ]
+        }
+      ],
+      "physicalPages": 1,
+      "copiedTails": 0,
+      "componentLayout": [
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            32
+          ],
+          "dtype": "uint32",
+          "bytes": 2097152
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        }
+      ],
+      "parentBytes": 0,
+      "tensorBytes": 2359296
+    },
+    {
+      "case": "padding-64",
+      "format": "q8",
+      "prefix": 0,
+      "parent": [],
+      "branches": [
+        {
+          "newTokens": 64,
+          "shared": 0,
+          "private": [
+            0
+          ]
+        }
+      ],
+      "physicalPages": 1,
+      "copiedTails": 0,
+      "componentLayout": [
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            32
+          ],
+          "dtype": "uint32",
+          "bytes": 2097152
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        }
+      ],
+      "parentBytes": 0,
+      "tensorBytes": 2359296
+    },
+    {
+      "case": "padding-65",
+      "format": "q8",
+      "prefix": 0,
+      "parent": [],
+      "branches": [
+        {
+          "newTokens": 65,
+          "shared": 0,
+          "private": [
+            0,
+            1
+          ]
+        }
+      ],
+      "physicalPages": 2,
+      "copiedTails": 0,
+      "componentLayout": [
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            32
+          ],
+          "dtype": "uint32",
+          "bytes": 2097152
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        },
+        {
+          "shape": [
+            32,
+            2,
+            4,
+            64,
+            4
+          ],
+          "dtype": "bfloat16",
+          "bytes": 131072
+        }
+      ],
+      "parentBytes": 0,
+      "tensorBytes": 4718592
+    }
+  ],
+  "compactBF16": {
+    "33": 2162688,
+    "36": 2359296,
+    "37": 2424832,
+    "64": 4194304,
+    "65": 4259840
+  }
+}

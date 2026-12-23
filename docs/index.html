@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>KV Fork Atlas · Page budget lab</title>
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#172f35;--muted:#52666b;--green:#006959;--paper:#f5f4ed;--rule:#d3d9d4;--rust:#9c4527;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",Arial,sans-serif}
+.shell{max-width:1076px;margin:auto;padding:0 36px}
+header,footer,.line,.brand,.nav,.selects,.shortcuts,.choices,.check,.key,.total,.tallies{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:21px 0;border-bottom:1px solid var(--rule)}
+.brand{font-size:21px;font-weight:720;letter-spacing:-.7px}
+.nav{gap:20px;white-space:nowrap}
+a{color:var(--green);font-weight:620;text-decoration-thickness:1px;text-underline-offset:4px}
+button,input,select{font:inherit;font-weight:550;min-height:40px;padding:6px 12px;border:1px solid #bac8c5;border-radius:8px;color:var(--ink);background:white;cursor:pointer}
+input[type=number]{cursor:text}
+:focus-visible{outline:3px solid #b75a09;outline-offset:3px}
+button:hover,a:hover,summary:hover{text-decoration:underline}
+button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+#lang,.ghost{font-size:14px;min-height:32px}
+.ghost{color:var(--green);padding:3px 9px;border:0;background:#e8f4ed}
+.intro{padding:40px 0 24px}
+small,.rowLabel,#cmd,#raw,#body,#query,#fixedReceipt{font-family:var(--mono)}
+small{font-size:12px;font-weight:650;letter-spacing:1.55px;color:var(--green)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,5vw,58px);letter-spacing:-2px;line-height:1.1;margin:.22em 0 .24em}
+h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.8px;line-height:1.2}
+h3{font-size:21px;letter-spacing:-.4px}
+p{color:var(--muted);max-width:74ch}
+html[lang=zh] h1,html[lang=zh] h2,html[lang=zh] h3{letter-spacing:0;line-height:1.4}
+.lab{display:grid;grid-template-columns: minmax(270px,.87fr) minmax(0,1.8fr);border-radius:20px;overflow:hidden;border:1px solid var(--rule);background:white}
+.controller,.result{padding:26px 30px}
+.controller{display:grid;gap:13px;font-size:15px;align-content:center}
+.selects select,.selects input{width:98px;text-align:right;font-family:var(--mono)}
+#prefix{width:100%;margin:0;padding:0;min-height:16px;accent-color:var(--green)}
+#prefixLabel{font-family:var(--mono);font-weight:650;font-size:18px}
+.shortcuts button,.choices button{flex:1}
+.result{background:#123a38;color:#fcfdf9;background-image:radial-gradient(circle at 90% 25%,#195248,#123a3800 55%);display:grid;align-content:center}
+.result .line{font-size:13px;flex-wrap:wrap}
+#badge{padding:4px 10px;border:1px solid #76bda3;border-radius:20px;color:#b8f5d2}
+#badge.projected{color:#ffde9a;border-color:#967a4a}
+#formatInfo{color:#d7e9e3}
+.total{justify-content:flex-start;align-items:baseline;line-height:1;padding:13px 0 12px}
+.total output{font-size:clamp(66px,8.5vw,95px);font-weight:710;letter-spacing:-3px}
+.total span{font-size:21px}
+.result p{color:#e1f3eb;font-size:16px}
+.tallies{margin-top:19px;border-top:1px solid #427266;padding-top:13px;font-size:16px;flex-wrap:wrap}
+.tallies span:last-child{color:#ffd39d}
+.meter{height:13px;margin:12px 0;border-radius:3px;overflow:hidden;display:flex;background:#56746f}
+#shared,.key span:first-child:before{background:#a7e7bd}
+#kids,.key span:nth-child(2):before{background:#efba72}
+.key{justify-content:flex-start;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:#e6eeea}
+.key span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:#75918a;margin-right:6px}
+.rowLabel{font-size:12px;color:#c5e1da;padding-top:15px;overflow-wrap:anywhere}
+.explain{display:grid;grid-template-columns:1.02fr 1fr;gap:28px;align-items:center;padding:33px 0 24px}
+.explain p,.desk p{margin-top:10px}
+.pages{display:grid;gap:6px}
+.page{display:grid;grid-template-columns:105px 1fr;align-items:center;gap:8px}
+.page span{font-size:13px;font-weight:620}
+.slots{display:flex;gap:1px;border-radius:3px;overflow:hidden}
+.slots i{flex:1;height:24px;background:#d9dfdb}
+.slots .old{background:#13765f}
+.slots .copy{background:#5f9787}
+.slots .new{background:#c36922}
+.scope{max-width:none;padding-bottom:30px;font-size:14px;line-height:1.65}
+.desk{border-top:1px solid var(--rule);padding:32px 0 38px}
+.desk h2{margin-top:6px}
+.check{margin:22px 0 35px;padding:24px 26px;background:#fdfdfb;border:1px solid var(--rule);border-radius:14px;display:grid;grid-template-columns:minmax(245px,1fr) 1.25fr;gap:28px}
+.choices{margin-top:10px;max-width:260px}
+.verdict{display:grid;gap:7px;line-height:1.45}
+.verdict strong{font-size:19px;color:var(--green)}
+.verdict strong.bad{color:var(--rust)}
+#fixedReceipt{font-size:13px;overflow-wrap:anywhere}
+.doc{background:#fff;margin-top:14px;padding:22px 26px;border:1px solid var(--rule);border-radius:14px;min-width:0}
+.doc>div{padding-bottom:12px;flex-wrap:wrap}
+#query{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--green)}
+details{border-top:1px solid var(--rule);min-width:0}
+pre{margin:8px 0 14px;padding:15px;border-radius:8px;background:#f2f5f3;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.55}
+.doc p{font-size:14px}
+footer{border-top:1px solid var(--rule);border-bottom:0;font-size:14px;flex-wrap:wrap}
+@media(max-width:820px){
+  .shell{padding:0 20px}.controller,.result{padding:21px}
+  .lab{grid-template-columns:255px 1fr}
+  .explain,.check{grid-template-columns:1fr;gap:16px}
+}
+@media(max-width:680px){
+  .lab{grid-template-columns:1fr}
+  .controller{grid-template-columns:1fr 1fr;gap:10px 14px}
+  .controller>*{grid-column:span 2}
+  .controller .selects:nth-child(3),.controller .selects:nth-child(4){grid-column:span 1;flex-direction:column;align-items:stretch;gap:5px}
+  .selects input{width:100%}
+  .check,.doc{padding:17px}
+  .stack{align-items:flex-start;flex-direction:column}
+  .stack select{width:100%}
+  .intro{padding:27px 0 17px}
+  .brand{font-size:17px;gap:6px}.nav{font-size:14px;gap:10px}
+  .page{grid-template-columns:90px 1fr}
+  #lang{padding:4px 8px}
+  .tallies{gap:3px 13px}.total span{font-size:17px}
+}
+@media(max-width:390px){
+  .shell{padding:0 12px}.controller,.result{padding:16px}.brand svg{display:none}
+  .page{grid-template-columns:1fr;gap:3px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 42 38" width="36" height="34"><path d="M6 17 V4 H36 M6 18 H36 M6 19 V33 H36" fill="none" stroke="currentColor" stroke-width="3"/><path d="M23 1h16v6H23zM19 15h13v6H19zM25 30h14v6H25z" fill="#087768"/></svg> KV Fork Atlas</div>
+  <div class="nav"><button type="button" id="lang">中文</button><a href="https://github.com/SunXT-0719/kv-fork-atlas">GitHub ↗</a></div>
+</header>
+<main>
+<section class="intro">
+  <small>01 / <span data-zh="分支预算" data-en="FORK BUDGET"></span></small>
+  <h1 data-zh="同样的缓存，能多留几条续写？" data-en="How many branches fit?"></h1>
+  <p data-en="Two prefixes can occupy the same 16 pages and leave very different room to grow. Compare 1,023 with 1,024 tokens." data-zh="同样占用 16 页的前缀，分叉后可能需要完全不同的空间。试试在 1023 和 1024 个词元之间切换。"></p>
+</section>
+<div class="lab">
+  <div class="controller">
+    <div class="line"><strong data-en="KV allowance" data-zh="KV 专用预算"></strong><button class="ghost" id="reset" data-en="Reset" data-zh="重置"></button></div>
+    <div class="selects"><label for="format" data-en="Format" data-zh="存储格式"></label><select id="format"><option value="q8">Q8</option><option value="q4">Q4</option><option value="bf16">BF16</option></select></div>
+    <div class="selects"><label for="budget" data-en="Budget · MiB" data-zh="预算 · MiB"></label><input id="budget" value="96" type="number" step="1" min="0" max="4096"></div>
+    <div class="selects"><label for="tokens" data-en="Tokens per child" data-zh="每条新增词元"></label><input id="tokens" value="2" type="number" step="1" min="1" max="4096"></div>
+    <div class="line"><label for="prefix" data-en="Prefix tokens" data-zh="前缀词元数"></label><output id="prefixLabel" for="prefix">1023</output></div>
+    <input id="prefix" value="1023" type="range" min="0" max="4096" step="1">
+    <div class="shortcuts"><button id="left">1023</button><button id="right">1024</button></div>
+  </div>
+  <div class="result" aria-live="polite">
+    <div id="invalid" role="alert" hidden></div>
+    <div id="answer">
+      <div class="line"><strong id="badge"></strong><span id="formatInfo"></span></div>
+      <div class="total"><output id="count"></output><span data-zh="条续写" data-en="branches"></span></div>
+      <p id="reason"></p>
+      <div class="tallies" id="boundary"></div>
+      <div class="meter" aria-hidden="true"><div id="shared"></div><div id="kids"></div></div>
+      <div class="key"><span id="k1"></span><span id="k2"></span><span id="k3"></span></div>
+      <div class="rowLabel" id="measured"></div>
+    </div>
+  </div>
+</div>
+<section class="explain">
+  <div><h2 data-en="What happens on the first write?" data-zh="第一次写入时会怎样？"></h2>
+  <p id="visualHint"></p></div>
+  <div class="pages" id="visual"></div>
+</section>
+<p class="scope" data-en="One synthetic M2 Pro profile. 32 layers · K and V · 4 KV heads · D128 · 64 slots per page · affine group size 32. The parent stays resident. Only live tensor bytes count. Weights, workspace and allocator overhead are excluded. Capacity in a real engine can differ." data-zh="单一 M2 Pro 合成配置，32 层，K 和 V，4 个 KV 头，维度 128，页长 64，仿射分组大小 32，原始前缀常驻。仅统计存活张量的字节数，不含权重、工作区及分配器开销。真实引擎的并发能力可能不同。"></p>
+<section class="desk">
+  <small>02 / <span data-en="RECEIPT DESK" data-zh="复核台"></span></small>
+  <h2 data-en="A valid receipt can travel with a wrong answer." data-zh="有效的检索回执也可能配上错误答案。"></h2>
+  <p data-en="Change the attached number below. The stored Knolo citation stays the same. A separate calculation catches the error." data-zh="切换下方答案，观察已保存的 Knolo 引用。它不会因为数字变化而失效，独立复算才能发现错误。"></p>
+  <div class="check">
+    <div><b data-en="Fixed request · Q8 / 1,023 + 2 / 96 MiB" data-zh="固定请求 · Q8 / 1023 + 2 / 96 MiB"></b>
+    <div class="choices"><button id="yes">13</button><button id="no">26</button></div></div>
+    <div class="verdict"><span id="fixedReceipt"></span><strong id="judgment"></strong></div>
+  </div>
+  <div class="line stack"><h3 data-en="Explore the six sources" data-zh="查看 6 份原始证据"></h3><select id="source" aria-label="Source card / 证据卡"></select></div>
+  <div class="doc">
+    <div class="line stack"><span id="query"></span><button id="receipt" data-en="Save receipt ↓" data-zh="保存回执 ↓"></button></div>
+    <details><summary data-en="Read the English source card" data-zh="阅读英文知识卡片"></summary><pre id="body"></pre></details>
+    <details><summary>knolo receipt verify + cite</summary><pre id="raw"></pre></details>
+    <p data-en="Captured CLI output. To verify the original files locally, run these commands inside the repository with Node 22.14 or newer." data-zh="下方命令会在本地重新验证原始文件。请在仓库目录中使用 Node 22.14 或更高版本。网页展示保存的命令输出。"></p>
+    <pre id="cmd"></pre>
+  </div>
+</section>
+</main>
+<footer><span>KV Fork Atlas / Apache-2.0</span><a href="https://github.com/SunXT-0719/kv-fork-atlas/blob/main/bench/observed.json" data-zh="实测记录 ↗" data-en="Tensor traces ↗"></a></footer>
+</div>
+<script>
+'use strict'
+// Static KV tensor payload only. No process memory, attention workspace or allocator safety claim.
+const profile = Object.freeze({layers:32,heads:4,headDim:128,page:64,group:32})
+const MiB = 1048576
+const formats = new Map([['q4',4],['q8',8],['bf16',16]])
+const natural = (x,k,max=Number.MAX_SAFE_INTEGER)=>{
+  if (!Number.isSafeInteger(x) || x < 0 || x>max) throw new RangeError(k+' must be an integer in [0,'+max+']')
+  return x
+}
+const roundUp = n=>Math.ceil(n/profile.page)
+function width(format) {
+  if(!formats.has(format)) throw new TypeError('Expected bf16, q8 or q4')
+  const {layers,heads,headDim,page,group}=profile
+  const scalars = layers*2*heads*headDim*page
+  const data = scalars*formats.get(format)/8
+  const aux = format==='bf16'?0:scalars/group*2
+  return {data,scale:aux,bias:aux,pageBytes:data+2*aux}
+}
+
+function additional(prefix, tokens) {
+  natural(prefix,'prefix')
+  natural(tokens,'tokens')
+  if(tokens===0) return 0
+  return roundUp(natural(tokens+(prefix%profile.page),'tail + tokens'))
+}
+
+function ledger(format, prefix, additions, budgetBytes) {
+  const block=width(format)
+  const parentPages=roundUp(natural(prefix,'prefix'))
+  natural(budgetBytes,'budget')
+  if(!Array.isArray(additions)||!additions.length) throw new TypeError('Provide nonempty new token counts')
+  const privatePages=Array.from(additions,t=>additional(prefix,t))
+  const pages=privatePages.reduce((n,x)=>natural(n+x,'page count'),parentPages)
+  const bytes=natural(pages*block.pageBytes,'bytes')
+  return {parentPages,privatePages,pages,bytes,balance:budgetBytes-bytes,fits:bytes<=budgetBytes}
+}
+
+function capacity(format, prefix, tokens, budgetBytes) {
+  const {pageBytes}=width(format)
+  const parentPages=roundUp(natural(prefix,'prefix'))
+  const pagesPerFork=additional(prefix,tokens)
+  if(!pagesPerFork) throw new RangeError('Idle forks incur no pages. Use a positive horizon for capacity.')
+  const possiblePages=Math.floor(natural(budgetBytes,'budget')/pageBytes)
+  if(parentPages>possiblePages) return {status:'PARENT_OVER',parentPages,pagesPerFork,maxForks:null}
+  const maxForks=Math.floor((possiblePages-parentPages)/pagesPerFork)
+  const atLimit=natural((parentPages+maxForks*pagesPerFork)*pageBytes,'at limit')
+  return {status:'BOUNDED',parentPages,pagesPerFork,maxForks,atLimit,
+          oneMore:natural(atLimit+pagesPerFork*pageBytes,'one more')}
+}
+
+// Inspect the public raw traces instead of trusting a table produced by this planner.
+function audit(observed) {
+  if(observed.gpu!=='Apple M2 Pro'||observed.mlx!=='0.32.4'||observed.seed!==678||
+      observed.scope!=='unique evaluated tensor payload')throw Error('Incorrect capture provenance')
+  for(const [k,v] of Object.entries(profile)) if(observed[k]!==v)throw Error('Profile mismatch '+k)
+  if(observed.components.join()!=='K,V')throw Error('Expected both K and V')
+  const seen=new Set()
+  const check=(ok,k)=>{if(!ok)throw Error(k)}
+  for(const row of observed.rows){
+    const key=row.case
+    check(!seen.has(key),'Repeated case '+key)
+    seen.add(key)
+    const w=width(row.format)
+    const proof=ledger(row.format,row.prefix,row.branches.map(b=>b.newTokens),96*MiB)
+    const layout=row.componentLayout
+    const bits=formats.get(row.format)
+    const sizes=bits===16?[w.data]:[w.data,w.scale,w.bias]
+    check(layout.length===sizes.length,key+' count of components')
+    layout.forEach((v,i)=>{
+      const expectedDim=bits===16?128:i?4:(128*bits/32)
+      const dtype=bits<16&&!i?'uint32':'bfloat16'
+      check(v.shape.join()===[32,2,4,64,expectedDim].join()&&v.dtype===dtype&&v.bytes===sizes[i],key+' payload')
+    })
+    check(proof.bytes===row.tensorBytes&&proof.pages===row.physicalPages,key+' bytes/pages')
+    check(row.parent.length===proof.parentPages&&row.parentBytes===row.parent.length*w.pageBytes,key+' parent')
+    const ids=row.parent.slice()
+    let tails=0
+    row.branches.forEach((b,i)=>{
+      const copy=b.newTokens>0&&row.prefix%profile.page!==0
+      if(copy)tails++
+      check(b.shared===row.parent.length-Number(copy),key+' shared prefix')
+      check(b.private.length===proof.privatePages[i],key+' private pages')
+      ids.push(...b.private)
+    })
+    check(ids.length===proof.pages&&ids.every((id,i)=>i===id),key+' distinct allocation IDs')
+    check(tails===row.copiedTails,key+' copied tails')
+    const counts=row.branches.map(b=>b.newTokens)
+    if(key.startsWith('edge-')){
+      check(key===['edge',bits,row.prefix,counts.length].join('-'),key+' label')
+      const result=capacity(row.format,row.prefix,2,96*MiB)
+      check(row.branches.every(b=>b.newTokens===2)&&
+        row.branches.length===result.maxForks+Number(!proof.fits),key+' boundary')
+    }else if(key.startsWith('padding-')){
+      check(row.format==='q8'&&row.prefix===0&&counts.length===1&&key==='padding-'+counts[0],key+' padding')
+    }else{
+      const fixture={
+        'mixed-fits':[...Array(10).fill(1),...Array(8).fill(2)],
+        'mixed-over':[...Array(9).fill(1),...Array(9).fill(2)],
+        'empty-forks':[0,0,1,2,65,66]
+      }[key]
+      check(row.format==='q8'&&row.prefix===1023&&fixture&&counts.join()===fixture.join(),key+' fixture')
+    }
+  }
+  for(const n of [33,36,37,64,65]){
+    check(observed.compactBF16[n]===n*width('bf16').pageBytes/profile.page,'Compact baseline '+n)
+    check(seen.has('padding-'+n),'Missing padded comparison '+n)
+  }
+  for(const name of ['mixed-fits','mixed-over','empty-forks']) check(seen.has(name),'Missing '+name)
+  for(const bits of [4,8,16]){
+    for(const prefix of [1023,1024]){
+      const {maxForks}=capacity(bits===16?'bf16':'q'+bits,prefix,2,96*MiB)
+      for(const count of [maxForks,maxForks+1]) check(seen.has(['edge',bits,prefix,count].join('-')),'Missing edge')
+    }
+  }
+  check(seen.size===20,'Unexpected case count')
+  return seen.size
+}
+
+const data={"pin":{"scope":"files","sha256":"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4","stateRoot":"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574","bytes":13796,"chunks":6,"license":"Apache-2.0"},"sources":[{"card":"capacity","query":"1023 1024 fork 96","objectId":"sha256-6d2f509d7009c80c8f2829513da1311d16acea52056a280a96fe4b1f007555ff","file":"proof/capacity.receipt.json","bundleSha256":"sha256-8add62767353e4051bb1e0e234d8f2c59c069a5d868a4a1cac8f40bb5d25ae60","raw":"{\n  \"version\": \"knolo-receipt-bundle-v1\",\n  \"type\": \"openclaw-knolo-query-v1\",\n  \"pack\": {\n    \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n    \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n    \"reference\": \"sunxt-0719/kv-fork-atlas@1.0.0\"\n  },\n  \"principal\": \"box:reader\",\n  \"policy\": {\n    \"version\": 1,\n    \"default\": \"deny\",\n    \"rules\": [\n      {\n        \"effect\": \"allow\",\n        \"action\": \"query\",\n        \"principal\": \"box:reader\",\n        \"kind\": \"chunk\"\n      },\n      {\n        \"effect\": \"allow\",\n        \"action\": \"read\",\n        \"principal\": \"box:reader\",\n        \"kind\": \"chunk\"\n      }\n    ]\n  },\n  \"redacted\": null,\n  \"receipt\": {\n    \"version\": \"openclaw-knolo-query-v1\",\n    \"receiptId\": \"qr_19403964485748549032b54b\",\n    \"createdAt\": \"2026-12-23T17:57:21.422Z\",\n    \"imageId\": \"files\",\n    \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n    \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n    \"caller\": {\n      \"agentId\": \"receiver\",\n      \"sessionId\": \"kv-fork-atlas\"\n    },\n    \"query\": \"1023 1024 fork 96\",\n    \"match\": \"all\",\n    \"hitCount\": 1,\n    \"durationMs\": 9,\n    \"queryResult\": {\n      \"version\": 1,\n      \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n      \"plan\": {\n        \"version\": 1,\n        \"source\": \"knowledge-image-v5\",\n        \"kind\": \"chunk\",\n        \"filters\": [],\n        \"search\": null,\n        \"limit\": 8,\n        \"textQuery\": {\n          \"mode\": \"all\",\n          \"terms\": [\n            {\n              \"text\": \"1023\",\n              \"phrase\": false\n            },\n            {\n              \"text\": \"1024\",\n              \"phrase\": false\n            },\n            {\n              \"text\": \"fork\",\n              \"phrase\": false\n            }\n          ],\n          \"rank\": \"relevance\"\n        }\n      },\n      \"planRoot\": \"sha256-758c609880e9eeebbc3b0b6143654e24f2f9315c75f0eac29b37f8a7aa2575be\",\n      \"hits\": [\n        {\n          \"objectId\": \"sha256-6d2f509d7009c80c8f2829513da1311d16acea52056a280a96fe4b1f007555ff\",\n          \"kind\": \"chunk\"\n        }\n      ],\n      \"resultRoot\": \"sha256-bc653bb14be9e99ac482ab501390c2158462c7dca4a9d98839e32b2b53448b49\"\n    },\n    \"authorization\": {\n      \"version\": 1,\n      \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n      \"policyRoot\": \"sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336\",\n      \"planRoot\": \"sha256-758c609880e9eeebbc3b0b6143654e24f2f9315c75f0eac29b37f8a7aa2575be\",\n      \"principal\": \"box:reader\",\n      \"action\": \"query\",\n      \"decision\": \"allow\",\n      \"allowedHits\": [\n        {\n          \"objectId\": \"sha256-6d2f509d7009c80c8f2829513da1311d16acea52056a280a96fe4b1f007555ff\",\n          \"kind\": \"chunk\"\n        }\n      ],\n      \"deniedHits\": [],\n      \"authorizationRoot\": \"sha256-ca5982c79d0093b5f4d33ad27336ef07e7bfbfb5c6372fad5e538bc602ba4c01\"\n    },\n    \"returned\": [\n      {\n        \"objectId\": \"sha256-6d2f509d7009c80c8f2829513da1311d16acea52056a280a96fe4b1f007555ff\",\n        \"start\": 0,\n        \"end\": 1362\n      }\n    ],\n    \"recordDigest\": \"sha256-67f32b0c55f0850d9ff2793e867e88c05cf01d10ba8c9e2cf80b58ece32c855b\"\n  }\n}\n","verify":"{\n  \"ok\": true,\n  \"version\": \"knolo-receipt-bundle-v1\",\n  \"type\": \"openclaw-knolo-query-v1\",\n  \"receiptId\": \"qr_19403964485748549032b54b\",\n  \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n  \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n  \"principal\": \"box:reader\",\n  \"redactedCaller\": false,\n  \"integrity\": \"record-and-replay\",\n  \"decision\": \"allow\"\n}\n","cite":"{\n  \"version\": \"knolo-verified-answer-v1\",\n  \"bundleSha256\": \"sha256-8add62767353e4051bb1e0e234d8f2c59c069a5d868a4a1cac8f40bb5d25ae60\",\n  \"pack\": {\n    \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n    \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n    \"reference\": \"sunxt-0719/kv-fork-atlas@1.0.0\"\n  }\n}\n","text":"# Why does prefix alignment double branch capacity at 96 MiB?\n\nFor two new tokens, 96 MiB holds 13 or 26 Q8 children. At P=1023, copy the tail with one free slot, then open a second page. P=1024 shares all 16 pages, costing one new page per fork. Never insert a token to force alignment.\n\nReserve ceil(P/64) parent pages. For each T>0 add ceil(((P mod 64)+T)/64). Use whole pages only. First check the parent fits.\n\n| Format | P | Children | Pages | MiB | At 96 MiB |\n|---|---:|---:|---:|---:|---|\n|bf16|1023|4|24|96|fits|\n|bf16|1023|5|26|104|over|\n|bf16|1024|8|24|96|fits|\n|bf16|1024|9|25|100|over|\n|q8|1023|13|42|94.5|fits|\n|q8|1023|14|44|99|over|\n|q8|1024|26|42|94.5|fits|\n|q8|1024|27|43|96.75|over|\n|q4|1023|30|76|95|fits|\n|q4|1023|31|78|97.5|over|\n|q4|1024|60|76|95|fits|\n|q4|1024|61|77|96.25|over|\n\nTwelve edge rows. Over means above budget, no OOM.\n\nMeasured on M2 Pro, MLX 0.32.4, synthetic arrays. One profile only. 32 layers, K and V, 4 KV heads, D128, 64 tokens per page, BF16 scales and biases per 32 values in affine formats. Keep the parent live. Count unique tensor bytes, excluding metadata outside tensors, workspaces, model weights and allocator overhead. No runtime capacity guarantee.\n\nSource data · bench/observed.json · SHA256 c5e240b0e7bb0d1baed1bc2eb47455c2382e129fa849a2fc961235cc7ee98d74\n"},{"card":"ragged","query":"18 uneven continuations","objectId":"sha256-b3a6569f181e5fb0ee0d8d00387aabe7e430da0a74ef1f824a8d094252d33ee3","file":"proof/ragged.receipt.json","bundleSha256":"sha256-b40d5d55b8409fb91ab1012ac4027a1281e7f722eaaa31a750346b82f18cb7e0","raw":"{\n  \"version\": \"knolo-receipt-bundle-v1\",\n  \"type\": \"openclaw-knolo-query-v1\",\n  \"pack\": {\n    \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n    \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n    \"reference\": \"sunxt-0719/kv-fork-atlas@1.0.0\"\n  },\n  \"principal\": \"box:reader\",\n  \"policy\": {\n    \"version\": 1,\n    \"default\": \"deny\",\n    \"rules\": [\n      {\n        \"effect\": \"allow\",\n        \"action\": \"query\",\n        \"principal\": \"box:reader\",\n        \"kind\": \"chunk\"\n      },\n      {\n        \"effect\": \"allow\",\n        \"action\": \"read\",\n        \"principal\": \"box:reader\",\n        \"kind\": \"chunk\"\n      }\n    ]\n  },\n  \"redacted\": null,\n  \"receipt\": {\n    \"version\": \"openclaw-knolo-query-v1\",\n    \"receiptId\": \"qr_b528f2389c2d4c6395e1fd3a\",\n    \"createdAt\": \"2026-12-23T17:57:22.125Z\",\n    \"imageId\": \"files\",\n    \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n    \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n    \"caller\": {\n      \"agentId\": \"receiver\",\n      \"sessionId\": \"kv-fork-atlas\"\n    },\n    \"query\": \"18 uneven continuations\",\n    \"match\": \"all\",\n    \"hitCount\": 1,\n    \"durationMs\": 4,\n    \"queryResult\": {\n      \"version\": 1,\n      \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n      \"plan\": {\n        \"version\": 1,\n        \"source\": \"knowledge-image-v5\",\n        \"kind\": \"chunk\",\n        \"filters\": [],\n        \"search\": null,\n        \"limit\": 8,\n        \"textQuery\": {\n          \"mode\": \"all\",\n          \"terms\": [\n            {\n              \"text\": \"uneven\",\n              \"phrase\": false\n            },\n            {\n              \"text\": \"continuations\",\n              \"phrase\": false\n            }\n          ],\n          \"rank\": \"relevance\"\n        }\n      },\n      \"planRoot\": \"sha256-22bc16df8030c8cf8dfcb0f838cfb26c70642c0a0a3db97900ff25ed6328e7db\",\n      \"hits\": [\n        {\n          \"objectId\": \"sha256-b3a6569f181e5fb0ee0d8d00387aabe7e430da0a74ef1f824a8d094252d33ee3\",\n          \"kind\": \"chunk\"\n        }\n      ],\n      \"resultRoot\": \"sha256-193c666c1df010f042056f3c3126530c03efab305eb4a51ce6021a1ffc863c50\"\n    },\n    \"authorization\": {\n      \"version\": 1,\n      \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n      \"policyRoot\": \"sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336\",\n      \"planRoot\": \"sha256-22bc16df8030c8cf8dfcb0f838cfb26c70642c0a0a3db97900ff25ed6328e7db\",\n      \"principal\": \"box:reader\",\n      \"action\": \"query\",\n      \"decision\": \"allow\",\n      \"allowedHits\": [\n        {\n          \"objectId\": \"sha256-b3a6569f181e5fb0ee0d8d00387aabe7e430da0a74ef1f824a8d094252d33ee3\",\n          \"kind\": \"chunk\"\n        }\n      ],\n      \"deniedHits\": [],\n      \"authorizationRoot\": \"sha256-a6f48e226a3885d91206873983ab671f139faa1dcfb428def441bda8d58c1a37\"\n    },\n    \"returned\": [\n      {\n        \"objectId\": \"sha256-b3a6569f181e5fb0ee0d8d00387aabe7e430da0a74ef1f824a8d094252d33ee3\",\n        \"start\": 0,\n        \"end\": 1418\n      }\n    ],\n    \"recordDigest\": \"sha256-7753aed27cc1c00a5ee6fc6e03d7788a56c6cc431ac1329f19f908c7dd99cd90\"\n  }\n}\n","verify":"{\n  \"ok\": true,\n  \"version\": \"knolo-receipt-bundle-v1\",\n  \"type\": \"openclaw-knolo-query-v1\",\n  \"receiptId\": \"qr_b528f2389c2d4c6395e1fd3a\",\n  \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n  \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n  \"principal\": \"box:reader\",\n  \"redactedCaller\": false,\n  \"integrity\": \"record-and-replay\",\n  \"decision\": \"allow\"\n}\n","cite":"{\n  \"version\": \"knolo-verified-answer-v1\",\n  \"bundleSha256\": \"sha256-b40d5d55b8409fb91ab1012ac4027a1281e7f722eaaa31a750346b82f18cb7e0\",\n  \"pack\": {\n    \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n    \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n    \"reference\": \"sunxt-0719/kv-fork-atlas@1.0.0\"\n  }\n}\n","text":"# Which uneven continuation exhausts the ragged batch budget?\n\nAt prefix 1023 the retained parent costs 16 pages. The Q8 tail has one free token. An uneven batch of 18 continuations can miss a 96 MiB tensor budget when just one continuation grows by one token.\n\n- mixed-fits has 10 one-token and 8 two-token children. 42 pages, 94.5 MiB.\n- mixed-over has 9 one-token and 9 two-token children. 43 pages, 96.75 MiB.\n\nCompute an exact sum over the actual lengths. For each positive length T add ceil((63+T)/64). For an idle child add zero. Do not round the batch mean or multiply an average per-token estimate. Ten short leaves and eight long leaves consume 16+10+16 pages. Promoting one short request to two tokens adds a full 2.25 MiB page. The spare 1.5 MiB cannot pay for it.\n\nIf the lengths are uncertain, reserve explicit upper bounds. The user must decide whether to reduce concurrency or adjust token limits.\n\nMeasured on M2 Pro, MLX 0.32.4, synthetic arrays. One profile only. 32 layers, K and V, 4 KV heads, D128, 64 tokens per page, BF16 scales and biases per 32 values in affine formats. Keep the parent live. Count unique tensor bytes, excluding metadata outside tensors, workspaces, model weights and allocator overhead. No runtime capacity guarantee.\n\nSource data · bench/observed.json · SHA256 c5e240b0e7bb0d1baed1bc2eb47455c2382e129fa849a2fc961235cc7ee98d74\n"},{"card":"padding","query":"33 36 compact BF16","objectId":"sha256-135a82eb60d6b08af873e6de75d30c56caddc0aac85d7af9f42b7b23b48a3d00","file":"proof/padding.receipt.json","bundleSha256":"sha256-bacf92555997a7af217689ed7a0eee19771d019015d98aa818713d19a3afd18f","raw":"{\n  \"version\": \"knolo-receipt-bundle-v1\",\n  \"type\": \"openclaw-knolo-query-v1\",\n  \"pack\": {\n    \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n    \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n    \"reference\": \"sunxt-0719/kv-fork-atlas@1.0.0\"\n  },\n  \"principal\": \"box:reader\",\n  \"policy\": {\n    \"version\": 1,\n    \"default\": \"deny\",\n    \"rules\": [\n      {\n        \"effect\": \"allow\",\n        \"action\": \"query\",\n        \"principal\": \"box:reader\",\n        \"kind\": \"chunk\"\n      },\n      {\n        \"effect\": \"allow\",\n        \"action\": \"read\",\n        \"principal\": \"box:reader\",\n        \"kind\": \"chunk\"\n      }\n    ]\n  },\n  \"redacted\": null,\n  \"receipt\": {\n    \"version\": \"openclaw-knolo-query-v1\",\n    \"receiptId\": \"qr_0651d2c9113d41018fe88de4\",\n    \"createdAt\": \"2026-12-23T17:57:22.793Z\",\n    \"imageId\": \"files\",\n    \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n    \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n    \"caller\": {\n      \"agentId\": \"receiver\",\n      \"sessionId\": \"kv-fork-atlas\"\n    },\n    \"query\": \"33 36 compact BF16\",\n    \"match\": \"all\",\n    \"hitCount\": 1,\n    \"durationMs\": 3,\n    \"queryResult\": {\n      \"version\": 1,\n      \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n      \"plan\": {\n        \"version\": 1,\n        \"source\": \"knowledge-image-v5\",\n        \"kind\": \"chunk\",\n        \"filters\": [],\n        \"search\": null,\n        \"limit\": 8,\n        \"textQuery\": {\n          \"mode\": \"all\",\n          \"terms\": [\n            {\n              \"text\": \"compact\",\n              \"phrase\": false\n            },\n            {\n              \"text\": \"bf16\",\n              \"phrase\": false\n            }\n          ],\n          \"rank\": \"relevance\"\n        }\n      },\n      \"planRoot\": \"sha256-5bf85410b0c95f639028f6a84418835c8c7b94ef406d7123898e1e03138835e9\",\n      \"hits\": [\n        {\n          \"objectId\": \"sha256-135a82eb60d6b08af873e6de75d30c56caddc0aac85d7af9f42b7b23b48a3d00\",\n          \"kind\": \"chunk\"\n        }\n      ],\n      \"resultRoot\": \"sha256-1e492bb51ae0395d1bb94ada62d588129fe9862e8ad8c0365a81fdf3ac169377\"\n    },\n    \"authorization\": {\n      \"version\": 1,\n      \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n      \"policyRoot\": \"sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336\",\n      \"planRoot\": \"sha256-5bf85410b0c95f639028f6a84418835c8c7b94ef406d7123898e1e03138835e9\",\n      \"principal\": \"box:reader\",\n      \"action\": \"query\",\n      \"decision\": \"allow\",\n      \"allowedHits\": [\n        {\n          \"objectId\": \"sha256-135a82eb60d6b08af873e6de75d30c56caddc0aac85d7af9f42b7b23b48a3d00\",\n          \"kind\": \"chunk\"\n        }\n      ],\n      \"deniedHits\": [],\n      \"authorizationRoot\": \"sha256-2b8b7344073a75d4cbb2b0a928ca69a394131da225e7f6544011b9c48c97a3f3\"\n    },\n    \"returned\": [\n      {\n        \"objectId\": \"sha256-135a82eb60d6b08af873e6de75d30c56caddc0aac85d7af9f42b7b23b48a3d00\",\n        \"start\": 0,\n        \"end\": 1410\n      }\n    ],\n    \"recordDigest\": \"sha256-2200b263b20fd80eb1b0e6dd887451e75a8522958d8342bef17988ce4c5715c4\"\n  }\n}\n","verify":"{\n  \"ok\": true,\n  \"version\": \"knolo-receipt-bundle-v1\",\n  \"type\": \"openclaw-knolo-query-v1\",\n  \"receiptId\": \"qr_0651d2c9113d41018fe88de4\",\n  \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n  \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n  \"principal\": \"box:reader\",\n  \"redactedCaller\": false,\n  \"integrity\": \"record-and-replay\",\n  \"decision\": \"allow\"\n}\n","cite":"{\n  \"version\": \"knolo-verified-answer-v1\",\n  \"bundleSha256\": \"sha256-bacf92555997a7af217689ed7a0eee19771d019015d98aa818713d19a3afd18f\",\n  \"pack\": {\n    \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n    \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n    \"reference\": \"sunxt-0719/kv-fork-atlas@1.0.0\"\n  }\n}\n","text":"# Can page padding make Q8 larger than compact BF16?\n\nYes. A Q8 page stores 36 dense BF16 tokens worth of payload after affine overhead. With no prefix and a single 33-token request the quantized page is larger. Equality occurs at 36. Compact BF16 here means exactly the occupied slots in contiguous arrays. The comparison changes both format and layout.\n\n| Tokens | Paged Q8 bytes | Compact BF16 bytes | Q8 |\n|---:|---:|---:|---|\n| 33 | 2359296 | 2162688 | larger |\n| 36 | 2359296 | 2359296 | tie |\n| 37 | 2359296 | 2424832 | smaller |\n| 64 | 2359296 | 4194304 | smaller |\n| 65 | 4718592 | 4259840 | larger |\n\nCompare 2359296 × ceil(T/64) to 65536 × T. The crossover repeats just after 64 because the second fixed page was opened. See padding rows and compactBF16. An allocator that also rounds its dense cache to a page has a different baseline. These measurements do not compare latency or accuracy.\n\nMeasured on M2 Pro, MLX 0.32.4, synthetic arrays. One profile only. 32 layers, K and V, 4 KV heads, D128, 64 tokens per page, BF16 scales and biases per 32 values in affine formats. Keep the parent live. Count unique tensor bytes, excluding metadata outside tensors, workspaces, model weights and allocator overhead. No runtime capacity guarantee.\n\nSource data · bench/observed.json · SHA256 c5e240b0e7bb0d1baed1bc2eb47455c2382e129fa849a2fc961235cc7ee98d74\n"},{"card":"ownership","query":"idle siblings private pages","objectId":"sha256-5420254878aa8e3080ae96c62b8e2a55238964b9f20fa6aada5a7ac00b184a3c","file":"proof/ownership.receipt.json","bundleSha256":"sha256-b0e7de52441902cdb731ee3789ef7df0db254c5884f84bc786df59597454be22","raw":"{\n  \"version\": \"knolo-receipt-bundle-v1\",\n  \"type\": \"openclaw-knolo-query-v1\",\n  \"pack\": {\n    \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n    \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n    \"reference\": \"sunxt-0719/kv-fork-atlas@1.0.0\"\n  },\n  \"principal\": \"box:reader\",\n  \"policy\": {\n    \"version\": 1,\n    \"default\": \"deny\",\n    \"rules\": [\n      {\n        \"effect\": \"allow\",\n        \"action\": \"query\",\n        \"principal\": \"box:reader\",\n        \"kind\": \"chunk\"\n      },\n      {\n        \"effect\": \"allow\",\n        \"action\": \"read\",\n        \"principal\": \"box:reader\",\n        \"kind\": \"chunk\"\n      }\n    ]\n  },\n  \"redacted\": null,\n  \"receipt\": {\n    \"version\": \"openclaw-knolo-query-v1\",\n    \"receiptId\": \"qr_96481ed97159484a82882ed2\",\n    \"createdAt\": \"2026-12-23T17:57:23.475Z\",\n    \"imageId\": \"files\",\n    \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n    \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n    \"caller\": {\n      \"agentId\": \"receiver\",\n      \"sessionId\": \"kv-fork-atlas\"\n    },\n    \"query\": \"idle siblings private pages\",\n    \"match\": \"all\",\n    \"hitCount\": 1,\n    \"durationMs\": 4,\n    \"queryResult\": {\n      \"version\": 1,\n      \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n      \"plan\": {\n        \"version\": 1,\n        \"source\": \"knowledge-image-v5\",\n        \"kind\": \"chunk\",\n        \"filters\": [],\n        \"search\": null,\n        \"limit\": 8,\n        \"textQuery\": {\n          \"mode\": \"all\",\n          \"terms\": [\n            {\n              \"text\": \"idle\",\n              \"phrase\": false\n            },\n            {\n              \"text\": \"siblings\",\n              \"phrase\": false\n            },\n            {\n              \"text\": \"private\",\n              \"phrase\": false\n            },\n            {\n              \"text\": \"pages\",\n              \"phrase\": false\n            }\n          ],\n          \"rank\": \"relevance\"\n        }\n      },\n      \"planRoot\": \"sha256-5224e393442c5bb2812a36452fcd0308b5d72dcf4cacc647071721beb2688394\",\n      \"hits\": [\n        {\n          \"objectId\": \"sha256-5420254878aa8e3080ae96c62b8e2a55238964b9f20fa6aada5a7ac00b184a3c\",\n          \"kind\": \"chunk\"\n        }\n      ],\n      \"resultRoot\": \"sha256-8121d51e6fd0c8a78de1f34b31c7ed561db6e2d3bf62898a31a3a7533ff7b840\"\n    },\n    \"authorization\": {\n      \"version\": 1,\n      \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n      \"policyRoot\": \"sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336\",\n      \"planRoot\": \"sha256-5224e393442c5bb2812a36452fcd0308b5d72dcf4cacc647071721beb2688394\",\n      \"principal\": \"box:reader\",\n      \"action\": \"query\",\n      \"decision\": \"allow\",\n      \"allowedHits\": [\n        {\n          \"objectId\": \"sha256-5420254878aa8e3080ae96c62b8e2a55238964b9f20fa6aada5a7ac00b184a3c\",\n          \"kind\": \"chunk\"\n        }\n      ],\n      \"deniedHits\": [],\n      \"authorizationRoot\": \"sha256-e3fc42bf8b062a258b8d75e1eed9702382e23027cf8dfa14ca80564a56fd5b69\"\n    },\n    \"returned\": [\n      {\n        \"objectId\": \"sha256-5420254878aa8e3080ae96c62b8e2a55238964b9f20fa6aada5a7ac00b184a3c\",\n        \"start\": 0,\n        \"end\": 1313\n      }\n    ],\n    \"recordDigest\": \"sha256-a1989e67d266dd39cb1456949dd3eb422bb1d2080f650ee8e8d2b8a1da672208\"\n  }\n}\n","verify":"{\n  \"ok\": true,\n  \"version\": \"knolo-receipt-bundle-v1\",\n  \"type\": \"openclaw-knolo-query-v1\",\n  \"receiptId\": \"qr_96481ed97159484a82882ed2\",\n  \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n  \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n  \"principal\": \"box:reader\",\n  \"redactedCaller\": false,\n  \"integrity\": \"record-and-replay\",\n  \"decision\": \"allow\"\n}\n","cite":"{\n  \"version\": \"knolo-verified-answer-v1\",\n  \"bundleSha256\": \"sha256-b0e7de52441902cdb731ee3789ef7df0db254c5884f84bc786df59597454be22\",\n  \"pack\": {\n    \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n    \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n    \"reference\": \"sunxt-0719/kv-fork-atlas@1.0.0\"\n  }\n}\n","text":"# Do idle siblings allocate a private copy on write tail?\n\nTwo idle siblings consume no additional tensor pages until their first write. The parent of length 1023 retains 16 pages. Each child shares all full pages. A writer must copy the occupied partial tail into a private page. Never charge for that tail twice inside one child.\n\nIn empty-forks the additions [0, 0, 1, 2, 65, 66] required [0, 0, 1, 2, 2, 3] private pages in order. 4 partial tails copied. 24 unique pages, 54 MiB in Q8. Page IDs are in the raw evidence. The probe checks the copied packed prefix and that the next slot changes.\n\nThis policy models copy on write with a pinned parent. An engine that gives the original tail to its last writer, drops the parent, preallocates slots or deduplicates continuations needs a different ledger.\n\nMeasured on M2 Pro, MLX 0.32.4, synthetic arrays. One profile only. 32 layers, K and V, 4 KV heads, D128, 64 tokens per page, BF16 scales and biases per 32 values in affine formats. Keep the parent live. Count unique tensor bytes, excluding metadata outside tensors, workspaces, model weights and allocator overhead. No runtime capacity guarantee.\n\nSource data · bench/observed.json · SHA256 c5e240b0e7bb0d1baed1bc2eb47455c2382e129fa849a2fc961235cc7ee98d74\n"},{"card":"affine","query":"affine bias metadata groups","objectId":"sha256-262f10b7139fc112bbc68ee52bea826fa137e94720b6bbaf223d14f14e493c98","file":"proof/affine.receipt.json","bundleSha256":"sha256-6629073aada6291d398749217dcdce4cded793e921ce3c5064fb3f31b9bb151c","raw":"{\n  \"version\": \"knolo-receipt-bundle-v1\",\n  \"type\": \"openclaw-knolo-query-v1\",\n  \"pack\": {\n    \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n    \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n    \"reference\": \"sunxt-0719/kv-fork-atlas@1.0.0\"\n  },\n  \"principal\": \"box:reader\",\n  \"policy\": {\n    \"version\": 1,\n    \"default\": \"deny\",\n    \"rules\": [\n      {\n        \"effect\": \"allow\",\n        \"action\": \"query\",\n        \"principal\": \"box:reader\",\n        \"kind\": \"chunk\"\n      },\n      {\n        \"effect\": \"allow\",\n        \"action\": \"read\",\n        \"principal\": \"box:reader\",\n        \"kind\": \"chunk\"\n      }\n    ]\n  },\n  \"redacted\": null,\n  \"receipt\": {\n    \"version\": \"openclaw-knolo-query-v1\",\n    \"receiptId\": \"qr_f4458e00260140a1a53726ec\",\n    \"createdAt\": \"2026-12-23T17:57:24.132Z\",\n    \"imageId\": \"files\",\n    \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n    \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n    \"caller\": {\n      \"agentId\": \"receiver\",\n      \"sessionId\": \"kv-fork-atlas\"\n    },\n    \"query\": \"affine bias metadata groups\",\n    \"match\": \"all\",\n    \"hitCount\": 1,\n    \"durationMs\": 4,\n    \"queryResult\": {\n      \"version\": 1,\n      \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n      \"plan\": {\n        \"version\": 1,\n        \"source\": \"knowledge-image-v5\",\n        \"kind\": \"chunk\",\n        \"filters\": [],\n        \"search\": null,\n        \"limit\": 8,\n        \"textQuery\": {\n          \"mode\": \"all\",\n          \"terms\": [\n            {\n              \"text\": \"affine\",\n              \"phrase\": false\n            },\n            {\n              \"text\": \"bias\",\n              \"phrase\": false\n            },\n            {\n              \"text\": \"metadata\",\n              \"phrase\": false\n            },\n            {\n              \"text\": \"groups\",\n              \"phrase\": false\n            }\n          ],\n          \"rank\": \"relevance\"\n        }\n      },\n      \"planRoot\": \"sha256-e76087e6ab9a66c66aecbb0141a0457dea270ea7c2447b75a7f9789553639808\",\n      \"hits\": [\n        {\n          \"objectId\": \"sha256-262f10b7139fc112bbc68ee52bea826fa137e94720b6bbaf223d14f14e493c98\",\n          \"kind\": \"chunk\"\n        }\n      ],\n      \"resultRoot\": \"sha256-fc12dd250a99a48a142d663d8189ebe6761f5d31219de8ef87c76cc4e5bf73fc\"\n    },\n    \"authorization\": {\n      \"version\": 1,\n      \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n      \"policyRoot\": \"sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336\",\n      \"planRoot\": \"sha256-e76087e6ab9a66c66aecbb0141a0457dea270ea7c2447b75a7f9789553639808\",\n      \"principal\": \"box:reader\",\n      \"action\": \"query\",\n      \"decision\": \"allow\",\n      \"allowedHits\": [\n        {\n          \"objectId\": \"sha256-262f10b7139fc112bbc68ee52bea826fa137e94720b6bbaf223d14f14e493c98\",\n          \"kind\": \"chunk\"\n        }\n      ],\n      \"deniedHits\": [],\n      \"authorizationRoot\": \"sha256-6f929c0d79d33ad2b87f71f38967b9fc3973730730580b01c2a8b6cefb39b3aa\"\n    },\n    \"returned\": [\n      {\n        \"objectId\": \"sha256-262f10b7139fc112bbc68ee52bea826fa137e94720b6bbaf223d14f14e493c98\",\n        \"start\": 0,\n        \"end\": 1428\n      }\n    ],\n    \"recordDigest\": \"sha256-8e7d686f8be94dd660b8aa1aa83031a93929bd5d76ba0ec0cade51c926f65483\"\n  }\n}\n","verify":"{\n  \"ok\": true,\n  \"version\": \"knolo-receipt-bundle-v1\",\n  \"type\": \"openclaw-knolo-query-v1\",\n  \"receiptId\": \"qr_f4458e00260140a1a53726ec\",\n  \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n  \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n  \"principal\": \"box:reader\",\n  \"redactedCaller\": false,\n  \"integrity\": \"record-and-replay\",\n  \"decision\": \"allow\"\n}\n","cite":"{\n  \"version\": \"knolo-verified-answer-v1\",\n  \"bundleSha256\": \"sha256-6629073aada6291d398749217dcdce4cded793e921ce3c5064fb3f31b9bb151c\",\n  \"pack\": {\n    \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n    \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n    \"reference\": \"sunxt-0719/kv-fork-atlas@1.0.0\"\n  }\n}\n","text":"# How much scale and bias metadata lives in an affine page?\n\nA page covers every layer and both K and V. It has 2,097,152 scalar slots. Each group in a quantized page adds a two-byte scale and a two-byte bias. Both arrays count towards the allowance. Q8 uses 56.25% of a BF16 page and Q4 uses 31.25%.\n\n| Format | Data bytes | Scale bytes | Bias bytes | Total bytes |\n|---|---:|---:|---:|---:|\n| q4 | 1048576 | 131072 | 131072 | 1310720 |\n| q8 | 2097152 | 131072 | 131072 | 2359296 |\n| bf16 | 4194304 | 0 | 0 | 4194304 |\n\nThe probe materializes MLX tensors with affine groups, records the actual shapes, types and nbytes, and keeps the unique pages alive. In a Q8 page, 65,536 groups cost 262,144 metadata bytes. A 96 MiB allowance fits 42 Q8 pages. Dividing by 2 MiB would claim 48 pages. Check componentLayout in any edge row.\n\nRecalculate if the group size, trailing dimensions, quantization scheme or scale types differ.\n\nMeasured on M2 Pro, MLX 0.32.4, synthetic arrays. One profile only. 32 layers, K and V, 4 KV heads, D128, 64 tokens per page, BF16 scales and biases per 32 values in affine formats. Keep the parent live. Count unique tensor bytes, excluding metadata outside tensors, workspaces, model weights and allocator overhead. No runtime capacity guarantee.\n\nSource data · bench/observed.json · SHA256 c5e240b0e7bb0d1baed1bc2eb47455c2382e129fa849a2fc961235cc7ee98d74\n"},{"card":"limits","query":"GPU residency swap","objectId":"sha256-a639de691adef26dbb563cf9fec48e6c82e6c569e515f2e8e6ec5674abd8aa47","file":"proof/limits.receipt.json","bundleSha256":"sha256-90d95bb3dabc0585a5d87d5e8dc634df9e2c75f268bddef14424e448b1ec6238","raw":"{\n  \"version\": \"knolo-receipt-bundle-v1\",\n  \"type\": \"openclaw-knolo-query-v1\",\n  \"pack\": {\n    \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n    \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n    \"reference\": \"sunxt-0719/kv-fork-atlas@1.0.0\"\n  },\n  \"principal\": \"box:reader\",\n  \"policy\": {\n    \"version\": 1,\n    \"default\": \"deny\",\n    \"rules\": [\n      {\n        \"effect\": \"allow\",\n        \"action\": \"query\",\n        \"principal\": \"box:reader\",\n        \"kind\": \"chunk\"\n      },\n      {\n        \"effect\": \"allow\",\n        \"action\": \"read\",\n        \"principal\": \"box:reader\",\n        \"kind\": \"chunk\"\n      }\n    ]\n  },\n  \"redacted\": null,\n  \"receipt\": {\n    \"version\": \"openclaw-knolo-query-v1\",\n    \"receiptId\": \"qr_69cb0abd025247d5bd1b499c\",\n    \"createdAt\": \"2026-12-23T17:57:24.777Z\",\n    \"imageId\": \"files\",\n    \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n    \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n    \"caller\": {\n      \"agentId\": \"receiver\",\n      \"sessionId\": \"kv-fork-atlas\"\n    },\n    \"query\": \"GPU residency swap\",\n    \"match\": \"all\",\n    \"hitCount\": 1,\n    \"durationMs\": 2,\n    \"queryResult\": {\n      \"version\": 1,\n      \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n      \"plan\": {\n        \"version\": 1,\n        \"source\": \"knowledge-image-v5\",\n        \"kind\": \"chunk\",\n        \"filters\": [],\n        \"search\": null,\n        \"limit\": 8,\n        \"textQuery\": {\n          \"mode\": \"all\",\n          \"terms\": [\n            {\n              \"text\": \"gpu\",\n              \"phrase\": false\n            },\n            {\n              \"text\": \"residency\",\n              \"phrase\": false\n            },\n            {\n              \"text\": \"swap\",\n              \"phrase\": false\n            }\n          ],\n          \"rank\": \"relevance\"\n        }\n      },\n      \"planRoot\": \"sha256-36df50d0b3f2480c720d534f45d7c58363b0a119c4776413b37d1cb3875eaba0\",\n      \"hits\": [\n        {\n          \"objectId\": \"sha256-a639de691adef26dbb563cf9fec48e6c82e6c569e515f2e8e6ec5674abd8aa47\",\n          \"kind\": \"chunk\"\n        }\n      ],\n      \"resultRoot\": \"sha256-5c6172bc9a23ddb3f28b77627f4382b1728b109d96b32c6c17ebb132a7b2d2c8\"\n    },\n    \"authorization\": {\n      \"version\": 1,\n      \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n      \"policyRoot\": \"sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336\",\n      \"planRoot\": \"sha256-36df50d0b3f2480c720d534f45d7c58363b0a119c4776413b37d1cb3875eaba0\",\n      \"principal\": \"box:reader\",\n      \"action\": \"query\",\n      \"decision\": \"allow\",\n      \"allowedHits\": [\n        {\n          \"objectId\": \"sha256-a639de691adef26dbb563cf9fec48e6c82e6c569e515f2e8e6ec5674abd8aa47\",\n          \"kind\": \"chunk\"\n        }\n      ],\n      \"deniedHits\": [],\n      \"authorizationRoot\": \"sha256-4b784048bf64b09184a8e01af0b7c6bd2cb0ee83a23af2ab89fdaba4c8a0ee2c\"\n    },\n    \"returned\": [\n      {\n        \"objectId\": \"sha256-a639de691adef26dbb563cf9fec48e6c82e6c569e515f2e8e6ec5674abd8aa47\",\n        \"start\": 0,\n        \"end\": 1405\n      }\n    ],\n    \"recordDigest\": \"sha256-c3c032a7be610c1e7d5fd9caacb5b3228ff2ee14b4f9d70d9e653b0691f7adde\"\n  }\n}\n","verify":"{\n  \"ok\": true,\n  \"version\": \"knolo-receipt-bundle-v1\",\n  \"type\": \"openclaw-knolo-query-v1\",\n  \"receiptId\": \"qr_69cb0abd025247d5bd1b499c\",\n  \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n  \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n  \"principal\": \"box:reader\",\n  \"redactedCaller\": false,\n  \"integrity\": \"record-and-replay\",\n  \"decision\": \"allow\"\n}\n","cite":"{\n  \"version\": \"knolo-verified-answer-v1\",\n  \"bundleSha256\": \"sha256-90d95bb3dabc0585a5d87d5e8dc634df9e2c75f268bddef14424e448b1ec6238\",\n  \"pack\": {\n    \"byteSha256\": \"861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4\",\n    \"stateRoot\": \"sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574\",\n    \"reference\": \"sunxt-0719/kv-fork-atlas@1.0.0\"\n  }\n}\n","text":"# Can tensor bytes guarantee avoiding out of memory or swapping?\n\nNo. This estimator counts live K/V arrays under a specified sharing rule. It cannot certify GPU free memory, process residency, swap, OOM safety, context limits, model quality, latency or throughput. A successful allocation in the synthetic probe does not establish that the real model will run.\n\nBefore using a projection, confirm the KV head count rather than the number of query heads. Ask whether the source prefix stays resident. Check page size, affine layout, child lengths and concurrent residency. Use a separate KV-only allowance. If these conditions are unknown, report insufficient evidence.\n\nA portable Knolo receipt verifies a query against a pinned knowledge image. The benchmark file, component checks, allocation identities and arithmetic tests are separate evidence. A valid citation cannot fix an unsupported claim.\n\nMeasured on M2 Pro, MLX 0.32.4, synthetic arrays. One profile only. 32 layers, K and V, 4 KV heads, D128, 64 tokens per page, BF16 scales and biases per 32 values in affine formats. Keep the parent live. Count unique tensor bytes, excluding metadata outside tensors, workspaces, model weights and allocator overhead. No runtime capacity guarantee.\n\nSource data · bench/observed.json · SHA256 c5e240b0e7bb0d1baed1bc2eb47455c2382e129fa849a2fc961235cc7ee98d74\n"}],"rows":[{"case":"edge-16-1023-4","format":"bf16","prefix":1023,"parent":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"branches":[{"newTokens":2,"shared":15,"private":[16,17]},{"newTokens":2,"shared":15,"private":[18,19]},{"newTokens":2,"shared":15,"private":[20,21]},{"newTokens":2,"shared":15,"private":[22,23]}],"physicalPages":24,"copiedTails":4,"componentLayout":[{"shape":[32,2,4,64,128],"dtype":"bfloat16","bytes":4194304}],"parentBytes":67108864,"tensorBytes":100663296},{"case":"edge-16-1023-5","format":"bf16","prefix":1023,"parent":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"branches":[{"newTokens":2,"shared":15,"private":[16,17]},{"newTokens":2,"shared":15,"private":[18,19]},{"newTokens":2,"shared":15,"private":[20,21]},{"newTokens":2,"shared":15,"private":[22,23]},{"newTokens":2,"shared":15,"private":[24,25]}],"physicalPages":26,"copiedTails":5,"componentLayout":[{"shape":[32,2,4,64,128],"dtype":"bfloat16","bytes":4194304}],"parentBytes":67108864,"tensorBytes":109051904},{"case":"edge-16-1024-8","format":"bf16","prefix":1024,"parent":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"branches":[{"newTokens":2,"shared":16,"private":[16]},{"newTokens":2,"shared":16,"private":[17]},{"newTokens":2,"shared":16,"private":[18]},{"newTokens":2,"shared":16,"private":[19]},{"newTokens":2,"shared":16,"private":[20]},{"newTokens":2,"shared":16,"private":[21]},{"newTokens":2,"shared":16,"private":[22]},{"newTokens":2,"shared":16,"private":[23]}],"physicalPages":24,"copiedTails":0,"componentLayout":[{"shape":[32,2,4,64,128],"dtype":"bfloat16","bytes":4194304}],"parentBytes":67108864,"tensorBytes":100663296},{"case":"edge-16-1024-9","format":"bf16","prefix":1024,"parent":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"branches":[{"newTokens":2,"shared":16,"private":[16]},{"newTokens":2,"shared":16,"private":[17]},{"newTokens":2,"shared":16,"private":[18]},{"newTokens":2,"shared":16,"private":[19]},{"newTokens":2,"shared":16,"private":[20]},{"newTokens":2,"shared":16,"private":[21]},{"newTokens":2,"shared":16,"private":[22]},{"newTokens":2,"shared":16,"private":[23]},{"newTokens":2,"shared":16,"private":[24]}],"physicalPages":25,"copiedTails":0,"componentLayout":[{"shape":[32,2,4,64,128],"dtype":"bfloat16","bytes":4194304}],"parentBytes":67108864,"tensorBytes":104857600},{"case":"edge-8-1023-13","format":"q8","prefix":1023,"parent":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"branches":[{"newTokens":2,"shared":15,"private":[16,17]},{"newTokens":2,"shared":15,"private":[18,19]},{"newTokens":2,"shared":15,"private":[20,21]},{"newTokens":2,"shared":15,"private":[22,23]},{"newTokens":2,"shared":15,"private":[24,25]},{"newTokens":2,"shared":15,"private":[26,27]},{"newTokens":2,"shared":15,"private":[28,29]},{"newTokens":2,"shared":15,"private":[30,31]},{"newTokens":2,"shared":15,"private":[32,33]},{"newTokens":2,"shared":15,"private":[34,35]},{"newTokens":2,"shared":15,"private":[36,37]},{"newTokens":2,"shared":15,"private":[38,39]},{"newTokens":2,"shared":15,"private":[40,41]}],"physicalPages":42,"copiedTails":13,"componentLayout":[{"shape":[32,2,4,64,32],"dtype":"uint32","bytes":2097152},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072}],"parentBytes":37748736,"tensorBytes":99090432},{"case":"edge-8-1023-14","format":"q8","prefix":1023,"parent":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"branches":[{"newTokens":2,"shared":15,"private":[16,17]},{"newTokens":2,"shared":15,"private":[18,19]},{"newTokens":2,"shared":15,"private":[20,21]},{"newTokens":2,"shared":15,"private":[22,23]},{"newTokens":2,"shared":15,"private":[24,25]},{"newTokens":2,"shared":15,"private":[26,27]},{"newTokens":2,"shared":15,"private":[28,29]},{"newTokens":2,"shared":15,"private":[30,31]},{"newTokens":2,"shared":15,"private":[32,33]},{"newTokens":2,"shared":15,"private":[34,35]},{"newTokens":2,"shared":15,"private":[36,37]},{"newTokens":2,"shared":15,"private":[38,39]},{"newTokens":2,"shared":15,"private":[40,41]},{"newTokens":2,"shared":15,"private":[42,43]}],"physicalPages":44,"copiedTails":14,"componentLayout":[{"shape":[32,2,4,64,32],"dtype":"uint32","bytes":2097152},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072}],"parentBytes":37748736,"tensorBytes":103809024},{"case":"edge-8-1024-26","format":"q8","prefix":1024,"parent":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"branches":[{"newTokens":2,"shared":16,"private":[16]},{"newTokens":2,"shared":16,"private":[17]},{"newTokens":2,"shared":16,"private":[18]},{"newTokens":2,"shared":16,"private":[19]},{"newTokens":2,"shared":16,"private":[20]},{"newTokens":2,"shared":16,"private":[21]},{"newTokens":2,"shared":16,"private":[22]},{"newTokens":2,"shared":16,"private":[23]},{"newTokens":2,"shared":16,"private":[24]},{"newTokens":2,"shared":16,"private":[25]},{"newTokens":2,"shared":16,"private":[26]},{"newTokens":2,"shared":16,"private":[27]},{"newTokens":2,"shared":16,"private":[28]},{"newTokens":2,"shared":16,"private":[29]},{"newTokens":2,"shared":16,"private":[30]},{"newTokens":2,"shared":16,"private":[31]},{"newTokens":2,"shared":16,"private":[32]},{"newTokens":2,"shared":16,"private":[33]},{"newTokens":2,"shared":16,"private":[34]},{"newTokens":2,"shared":16,"private":[35]},{"newTokens":2,"shared":16,"private":[36]},{"newTokens":2,"shared":16,"private":[37]},{"newTokens":2,"shared":16,"private":[38]},{"newTokens":2,"shared":16,"private":[39]},{"newTokens":2,"shared":16,"private":[40]},{"newTokens":2,"shared":16,"private":[41]}],"physicalPages":42,"copiedTails":0,"componentLayout":[{"shape":[32,2,4,64,32],"dtype":"uint32","bytes":2097152},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072}],"parentBytes":37748736,"tensorBytes":99090432},{"case":"edge-8-1024-27","format":"q8","prefix":1024,"parent":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"branches":[{"newTokens":2,"shared":16,"private":[16]},{"newTokens":2,"shared":16,"private":[17]},{"newTokens":2,"shared":16,"private":[18]},{"newTokens":2,"shared":16,"private":[19]},{"newTokens":2,"shared":16,"private":[20]},{"newTokens":2,"shared":16,"private":[21]},{"newTokens":2,"shared":16,"private":[22]},{"newTokens":2,"shared":16,"private":[23]},{"newTokens":2,"shared":16,"private":[24]},{"newTokens":2,"shared":16,"private":[25]},{"newTokens":2,"shared":16,"private":[26]},{"newTokens":2,"shared":16,"private":[27]},{"newTokens":2,"shared":16,"private":[28]},{"newTokens":2,"shared":16,"private":[29]},{"newTokens":2,"shared":16,"private":[30]},{"newTokens":2,"shared":16,"private":[31]},{"newTokens":2,"shared":16,"private":[32]},{"newTokens":2,"shared":16,"private":[33]},{"newTokens":2,"shared":16,"private":[34]},{"newTokens":2,"shared":16,"private":[35]},{"newTokens":2,"shared":16,"private":[36]},{"newTokens":2,"shared":16,"private":[37]},{"newTokens":2,"shared":16,"private":[38]},{"newTokens":2,"shared":16,"private":[39]},{"newTokens":2,"shared":16,"private":[40]},{"newTokens":2,"shared":16,"private":[41]},{"newTokens":2,"shared":16,"private":[42]}],"physicalPages":43,"copiedTails":0,"componentLayout":[{"shape":[32,2,4,64,32],"dtype":"uint32","bytes":2097152},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072}],"parentBytes":37748736,"tensorBytes":101449728},{"case":"edge-4-1023-30","format":"q4","prefix":1023,"parent":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"branches":[{"newTokens":2,"shared":15,"private":[16,17]},{"newTokens":2,"shared":15,"private":[18,19]},{"newTokens":2,"shared":15,"private":[20,21]},{"newTokens":2,"shared":15,"private":[22,23]},{"newTokens":2,"shared":15,"private":[24,25]},{"newTokens":2,"shared":15,"private":[26,27]},{"newTokens":2,"shared":15,"private":[28,29]},{"newTokens":2,"shared":15,"private":[30,31]},{"newTokens":2,"shared":15,"private":[32,33]},{"newTokens":2,"shared":15,"private":[34,35]},{"newTokens":2,"shared":15,"private":[36,37]},{"newTokens":2,"shared":15,"private":[38,39]},{"newTokens":2,"shared":15,"private":[40,41]},{"newTokens":2,"shared":15,"private":[42,43]},{"newTokens":2,"shared":15,"private":[44,45]},{"newTokens":2,"shared":15,"private":[46,47]},{"newTokens":2,"shared":15,"private":[48,49]},{"newTokens":2,"shared":15,"private":[50,51]},{"newTokens":2,"shared":15,"private":[52,53]},{"newTokens":2,"shared":15,"private":[54,55]},{"newTokens":2,"shared":15,"private":[56,57]},{"newTokens":2,"shared":15,"private":[58,59]},{"newTokens":2,"shared":15,"private":[60,61]},{"newTokens":2,"shared":15,"private":[62,63]},{"newTokens":2,"shared":15,"private":[64,65]},{"newTokens":2,"shared":15,"private":[66,67]},{"newTokens":2,"shared":15,"private":[68,69]},{"newTokens":2,"shared":15,"private":[70,71]},{"newTokens":2,"shared":15,"private":[72,73]},{"newTokens":2,"shared":15,"private":[74,75]}],"physicalPages":76,"copiedTails":30,"componentLayout":[{"shape":[32,2,4,64,16],"dtype":"uint32","bytes":1048576},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072}],"parentBytes":20971520,"tensorBytes":99614720},{"case":"edge-4-1023-31","format":"q4","prefix":1023,"parent":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"branches":[{"newTokens":2,"shared":15,"private":[16,17]},{"newTokens":2,"shared":15,"private":[18,19]},{"newTokens":2,"shared":15,"private":[20,21]},{"newTokens":2,"shared":15,"private":[22,23]},{"newTokens":2,"shared":15,"private":[24,25]},{"newTokens":2,"shared":15,"private":[26,27]},{"newTokens":2,"shared":15,"private":[28,29]},{"newTokens":2,"shared":15,"private":[30,31]},{"newTokens":2,"shared":15,"private":[32,33]},{"newTokens":2,"shared":15,"private":[34,35]},{"newTokens":2,"shared":15,"private":[36,37]},{"newTokens":2,"shared":15,"private":[38,39]},{"newTokens":2,"shared":15,"private":[40,41]},{"newTokens":2,"shared":15,"private":[42,43]},{"newTokens":2,"shared":15,"private":[44,45]},{"newTokens":2,"shared":15,"private":[46,47]},{"newTokens":2,"shared":15,"private":[48,49]},{"newTokens":2,"shared":15,"private":[50,51]},{"newTokens":2,"shared":15,"private":[52,53]},{"newTokens":2,"shared":15,"private":[54,55]},{"newTokens":2,"shared":15,"private":[56,57]},{"newTokens":2,"shared":15,"private":[58,59]},{"newTokens":2,"shared":15,"private":[60,61]},{"newTokens":2,"shared":15,"private":[62,63]},{"newTokens":2,"shared":15,"private":[64,65]},{"newTokens":2,"shared":15,"private":[66,67]},{"newTokens":2,"shared":15,"private":[68,69]},{"newTokens":2,"shared":15,"private":[70,71]},{"newTokens":2,"shared":15,"private":[72,73]},{"newTokens":2,"shared":15,"private":[74,75]},{"newTokens":2,"shared":15,"private":[76,77]}],"physicalPages":78,"copiedTails":31,"componentLayout":[{"shape":[32,2,4,64,16],"dtype":"uint32","bytes":1048576},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072}],"parentBytes":20971520,"tensorBytes":102236160},{"case":"edge-4-1024-60","format":"q4","prefix":1024,"parent":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"branches":[{"newTokens":2,"shared":16,"private":[16]},{"newTokens":2,"shared":16,"private":[17]},{"newTokens":2,"shared":16,"private":[18]},{"newTokens":2,"shared":16,"private":[19]},{"newTokens":2,"shared":16,"private":[20]},{"newTokens":2,"shared":16,"private":[21]},{"newTokens":2,"shared":16,"private":[22]},{"newTokens":2,"shared":16,"private":[23]},{"newTokens":2,"shared":16,"private":[24]},{"newTokens":2,"shared":16,"private":[25]},{"newTokens":2,"shared":16,"private":[26]},{"newTokens":2,"shared":16,"private":[27]},{"newTokens":2,"shared":16,"private":[28]},{"newTokens":2,"shared":16,"private":[29]},{"newTokens":2,"shared":16,"private":[30]},{"newTokens":2,"shared":16,"private":[31]},{"newTokens":2,"shared":16,"private":[32]},{"newTokens":2,"shared":16,"private":[33]},{"newTokens":2,"shared":16,"private":[34]},{"newTokens":2,"shared":16,"private":[35]},{"newTokens":2,"shared":16,"private":[36]},{"newTokens":2,"shared":16,"private":[37]},{"newTokens":2,"shared":16,"private":[38]},{"newTokens":2,"shared":16,"private":[39]},{"newTokens":2,"shared":16,"private":[40]},{"newTokens":2,"shared":16,"private":[41]},{"newTokens":2,"shared":16,"private":[42]},{"newTokens":2,"shared":16,"private":[43]},{"newTokens":2,"shared":16,"private":[44]},{"newTokens":2,"shared":16,"private":[45]},{"newTokens":2,"shared":16,"private":[46]},{"newTokens":2,"shared":16,"private":[47]},{"newTokens":2,"shared":16,"private":[48]},{"newTokens":2,"shared":16,"private":[49]},{"newTokens":2,"shared":16,"private":[50]},{"newTokens":2,"shared":16,"private":[51]},{"newTokens":2,"shared":16,"private":[52]},{"newTokens":2,"shared":16,"private":[53]},{"newTokens":2,"shared":16,"private":[54]},{"newTokens":2,"shared":16,"private":[55]},{"newTokens":2,"shared":16,"private":[56]},{"newTokens":2,"shared":16,"private":[57]},{"newTokens":2,"shared":16,"private":[58]},{"newTokens":2,"shared":16,"private":[59]},{"newTokens":2,"shared":16,"private":[60]},{"newTokens":2,"shared":16,"private":[61]},{"newTokens":2,"shared":16,"private":[62]},{"newTokens":2,"shared":16,"private":[63]},{"newTokens":2,"shared":16,"private":[64]},{"newTokens":2,"shared":16,"private":[65]},{"newTokens":2,"shared":16,"private":[66]},{"newTokens":2,"shared":16,"private":[67]},{"newTokens":2,"shared":16,"private":[68]},{"newTokens":2,"shared":16,"private":[69]},{"newTokens":2,"shared":16,"private":[70]},{"newTokens":2,"shared":16,"private":[71]},{"newTokens":2,"shared":16,"private":[72]},{"newTokens":2,"shared":16,"private":[73]},{"newTokens":2,"shared":16,"private":[74]},{"newTokens":2,"shared":16,"private":[75]}],"physicalPages":76,"copiedTails":0,"componentLayout":[{"shape":[32,2,4,64,16],"dtype":"uint32","bytes":1048576},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072}],"parentBytes":20971520,"tensorBytes":99614720},{"case":"edge-4-1024-61","format":"q4","prefix":1024,"parent":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"branches":[{"newTokens":2,"shared":16,"private":[16]},{"newTokens":2,"shared":16,"private":[17]},{"newTokens":2,"shared":16,"private":[18]},{"newTokens":2,"shared":16,"private":[19]},{"newTokens":2,"shared":16,"private":[20]},{"newTokens":2,"shared":16,"private":[21]},{"newTokens":2,"shared":16,"private":[22]},{"newTokens":2,"shared":16,"private":[23]},{"newTokens":2,"shared":16,"private":[24]},{"newTokens":2,"shared":16,"private":[25]},{"newTokens":2,"shared":16,"private":[26]},{"newTokens":2,"shared":16,"private":[27]},{"newTokens":2,"shared":16,"private":[28]},{"newTokens":2,"shared":16,"private":[29]},{"newTokens":2,"shared":16,"private":[30]},{"newTokens":2,"shared":16,"private":[31]},{"newTokens":2,"shared":16,"private":[32]},{"newTokens":2,"shared":16,"private":[33]},{"newTokens":2,"shared":16,"private":[34]},{"newTokens":2,"shared":16,"private":[35]},{"newTokens":2,"shared":16,"private":[36]},{"newTokens":2,"shared":16,"private":[37]},{"newTokens":2,"shared":16,"private":[38]},{"newTokens":2,"shared":16,"private":[39]},{"newTokens":2,"shared":16,"private":[40]},{"newTokens":2,"shared":16,"private":[41]},{"newTokens":2,"shared":16,"private":[42]},{"newTokens":2,"shared":16,"private":[43]},{"newTokens":2,"shared":16,"private":[44]},{"newTokens":2,"shared":16,"private":[45]},{"newTokens":2,"shared":16,"private":[46]},{"newTokens":2,"shared":16,"private":[47]},{"newTokens":2,"shared":16,"private":[48]},{"newTokens":2,"shared":16,"private":[49]},{"newTokens":2,"shared":16,"private":[50]},{"newTokens":2,"shared":16,"private":[51]},{"newTokens":2,"shared":16,"private":[52]},{"newTokens":2,"shared":16,"private":[53]},{"newTokens":2,"shared":16,"private":[54]},{"newTokens":2,"shared":16,"private":[55]},{"newTokens":2,"shared":16,"private":[56]},{"newTokens":2,"shared":16,"private":[57]},{"newTokens":2,"shared":16,"private":[58]},{"newTokens":2,"shared":16,"private":[59]},{"newTokens":2,"shared":16,"private":[60]},{"newTokens":2,"shared":16,"private":[61]},{"newTokens":2,"shared":16,"private":[62]},{"newTokens":2,"shared":16,"private":[63]},{"newTokens":2,"shared":16,"private":[64]},{"newTokens":2,"shared":16,"private":[65]},{"newTokens":2,"shared":16,"private":[66]},{"newTokens":2,"shared":16,"private":[67]},{"newTokens":2,"shared":16,"private":[68]},{"newTokens":2,"shared":16,"private":[69]},{"newTokens":2,"shared":16,"private":[70]},{"newTokens":2,"shared":16,"private":[71]},{"newTokens":2,"shared":16,"private":[72]},{"newTokens":2,"shared":16,"private":[73]},{"newTokens":2,"shared":16,"private":[74]},{"newTokens":2,"shared":16,"private":[75]},{"newTokens":2,"shared":16,"private":[76]}],"physicalPages":77,"copiedTails":0,"componentLayout":[{"shape":[32,2,4,64,16],"dtype":"uint32","bytes":1048576},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072}],"parentBytes":20971520,"tensorBytes":100925440},{"case":"mixed-fits","format":"q8","prefix":1023,"parent":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"branches":[{"newTokens":1,"shared":15,"private":[16]},{"newTokens":1,"shared":15,"private":[17]},{"newTokens":1,"shared":15,"private":[18]},{"newTokens":1,"shared":15,"private":[19]},{"newTokens":1,"shared":15,"private":[20]},{"newTokens":1,"shared":15,"private":[21]},{"newTokens":1,"shared":15,"private":[22]},{"newTokens":1,"shared":15,"private":[23]},{"newTokens":1,"shared":15,"private":[24]},{"newTokens":1,"shared":15,"private":[25]},{"newTokens":2,"shared":15,"private":[26,27]},{"newTokens":2,"shared":15,"private":[28,29]},{"newTokens":2,"shared":15,"private":[30,31]},{"newTokens":2,"shared":15,"private":[32,33]},{"newTokens":2,"shared":15,"private":[34,35]},{"newTokens":2,"shared":15,"private":[36,37]},{"newTokens":2,"shared":15,"private":[38,39]},{"newTokens":2,"shared":15,"private":[40,41]}],"physicalPages":42,"copiedTails":18,"componentLayout":[{"shape":[32,2,4,64,32],"dtype":"uint32","bytes":2097152},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072}],"parentBytes":37748736,"tensorBytes":99090432},{"case":"mixed-over","format":"q8","prefix":1023,"parent":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"branches":[{"newTokens":1,"shared":15,"private":[16]},{"newTokens":1,"shared":15,"private":[17]},{"newTokens":1,"shared":15,"private":[18]},{"newTokens":1,"shared":15,"private":[19]},{"newTokens":1,"shared":15,"private":[20]},{"newTokens":1,"shared":15,"private":[21]},{"newTokens":1,"shared":15,"private":[22]},{"newTokens":1,"shared":15,"private":[23]},{"newTokens":1,"shared":15,"private":[24]},{"newTokens":2,"shared":15,"private":[25,26]},{"newTokens":2,"shared":15,"private":[27,28]},{"newTokens":2,"shared":15,"private":[29,30]},{"newTokens":2,"shared":15,"private":[31,32]},{"newTokens":2,"shared":15,"private":[33,34]},{"newTokens":2,"shared":15,"private":[35,36]},{"newTokens":2,"shared":15,"private":[37,38]},{"newTokens":2,"shared":15,"private":[39,40]},{"newTokens":2,"shared":15,"private":[41,42]}],"physicalPages":43,"copiedTails":18,"componentLayout":[{"shape":[32,2,4,64,32],"dtype":"uint32","bytes":2097152},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072}],"parentBytes":37748736,"tensorBytes":101449728},{"case":"empty-forks","format":"q8","prefix":1023,"parent":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"branches":[{"newTokens":0,"shared":16,"private":[]},{"newTokens":0,"shared":16,"private":[]},{"newTokens":1,"shared":15,"private":[16]},{"newTokens":2,"shared":15,"private":[17,18]},{"newTokens":65,"shared":15,"private":[19,20]},{"newTokens":66,"shared":15,"private":[21,22,23]}],"physicalPages":24,"copiedTails":4,"componentLayout":[{"shape":[32,2,4,64,32],"dtype":"uint32","bytes":2097152},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072}],"parentBytes":37748736,"tensorBytes":56623104},{"case":"padding-33","format":"q8","prefix":0,"parent":[],"branches":[{"newTokens":33,"shared":0,"private":[0]}],"physicalPages":1,"copiedTails":0,"componentLayout":[{"shape":[32,2,4,64,32],"dtype":"uint32","bytes":2097152},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072}],"parentBytes":0,"tensorBytes":2359296},{"case":"padding-36","format":"q8","prefix":0,"parent":[],"branches":[{"newTokens":36,"shared":0,"private":[0]}],"physicalPages":1,"copiedTails":0,"componentLayout":[{"shape":[32,2,4,64,32],"dtype":"uint32","bytes":2097152},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072}],"parentBytes":0,"tensorBytes":2359296},{"case":"padding-37","format":"q8","prefix":0,"parent":[],"branches":[{"newTokens":37,"shared":0,"private":[0]}],"physicalPages":1,"copiedTails":0,"componentLayout":[{"shape":[32,2,4,64,32],"dtype":"uint32","bytes":2097152},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072}],"parentBytes":0,"tensorBytes":2359296},{"case":"padding-64","format":"q8","prefix":0,"parent":[],"branches":[{"newTokens":64,"shared":0,"private":[0]}],"physicalPages":1,"copiedTails":0,"componentLayout":[{"shape":[32,2,4,64,32],"dtype":"uint32","bytes":2097152},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072}],"parentBytes":0,"tensorBytes":2359296},{"case":"padding-65","format":"q8","prefix":0,"parent":[],"branches":[{"newTokens":65,"shared":0,"private":[0,1]}],"physicalPages":2,"copiedTails":0,"componentLayout":[{"shape":[32,2,4,64,32],"dtype":"uint32","bytes":2097152},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072},{"shape":[32,2,4,64,4],"dtype":"bfloat16","bytes":131072}],"parentBytes":0,"tensorBytes":4718592}]}
+const $=id=>document.getElementById(id)
+const show=(id,text)=>{$(id).textContent=text}
+let zh=false, guess=13
+const lang=(en,cn)=>zh?cn:en
+const unit=n=>n/MiB+' MiB'
+const names={
+  capacity:['Branch capacity','分支容量'],ragged:['Uneven growth','不同长度'],
+  padding:['Page padding','页内空位'],ownership:['Tail ownership','尾页归属'],
+  affine:['Affine overhead','量化开销'],limits:['Scope limits','适用边界']
+}
+
+function pageRow(label,oldCount,newCount,privateCopy=false){
+  const block=document.createElement('div')
+  block.className='page'
+  const l=document.createElement('span')
+  l.textContent=label
+  const cells=document.createElement('div')
+  cells.className='slots'
+  cells.setAttribute('aria-hidden','true')
+  for(let i=0;i<64;i++){
+    const el=document.createElement('i')
+    el.className=i<oldCount?(privateCopy?'copy':'old'):i<oldCount+newCount?'new':''
+    cells.append(el)
+  }
+  block.append(l,cells)
+  $('visual').append(block)
+}
+
+function draw(prefix,tokens,forkPages){
+  const partial=prefix%64, taken=Math.min(64-partial,tokens)
+  $('visual').replaceChildren()
+  if(prefix>0)pageRow(lang('Parent tail','前缀尾页'),partial||64,0)
+  pageRow(lang('Child · 1','子页 1'),partial,taken,true)
+  if(forkPages>1)pageRow(lang('Child · 2','子页 2'),0,Math.min(tokens-taken,64))
+  const extra=forkPages>2?lang(' Diagram shows the first two private pages.',' 仅画出前两张私有页。'):''
+  const privateSize=forkPages+' private '+(forkPages===1?'page':'pages')
+  const msg=partial?
+    lang(`Copy the ${partial} green ${partial===1?'slot':'slots'}. The first page fits ${taken} new ${taken===1?'token':'tokens'} in orange. Each branch needs ${privateSize}.`,
+    `先复制绿色的 ${partial} 个已用位置。橙色代表新词元，第一页可放入 ${taken} 个。每条续写需要 ${forkPages} 张私有页。`):
+    lang(`No partial tail to copy. Each branch starts with a new page and needs ${privateSize}. Orange marks new tokens.`,
+    `没有要复制的残页。每条续写从新页开始，共需 ${forkPages} 张私有页。橙色代表新词元。`)
+  show('visualHint',msg+extra)
+}
+
+function update(){
+  const f=$('format').value, p=$('prefix').valueAsNumber
+  const t=$('tokens').valueAsNumber, m=$('budget').valueAsNumber
+  const invalid=!Number.isInteger(t)||!Number.isInteger(m)||t<1||m<0||m>4096||t>4096
+  $('answer').hidden=invalid
+  $('invalid').hidden=!invalid
+  document.querySelector('.explain').hidden=invalid
+  show('prefixLabel',p)
+  for(const [id,n] of [['left',1023],['right',1024]])$(id).setAttribute('aria-pressed',String(n===p))
+  if(invalid){
+    show('invalid',lang('Use whole MiB from 0 to 4096 and 1 to 4096 new tokens.','预算填 0 到 4096 的整数，每条新增词元数填 1 到 4096 的整数。'))
+    return
+  }
+  const bytes=m*MiB, w=width(f).pageBytes
+  const res=capacity(f,p,t,bytes)
+  const {parentPages:base,pagesPerFork:k,maxForks:count}=res
+  const over=count===null
+  const ids=over?[]:[count,count+1].map((n,i)=>data.rows.find(r=>r.format===f&&r.prefix===p&&
+    r.branches.length===n&&r.branches.every(br=>br.newTokens===t)&&r.tensorBytes===(i?res.oneMore:res.atLimit))?.case)
+  const supported=ids.length===2&&ids.every(Boolean)
+  const forParent=base*w, forChildren=over?0:res.atLimit-forParent
+  show('badge',supported?lang('Both edges measured','边界两侧均有实测'):lang('Calculated projection','公式推算'))
+  $('badge').classList.toggle('projected',!supported)
+  show('formatInfo',f.toUpperCase()+' · '+unit(w)+lang(' / page',' / 页'))
+  show('count',over?'—':count)
+  $('count').nextElementSibling.textContent=lang(count===1?'branch':'branches','条续写')
+  show('reason',over?lang('The parent alone exceeds this KV allowance.','前缀本身已超出 KV 预算。'):
+    lang(`${base} parent + ${count} × ${k} private = ${base+count*k} ${base+count*k===1?'page':'pages'}`,
+    `${base} 张前缀页 + ${count} × ${k} 张私有页，共 ${base+count*k} 页`))
+  $('boundary').replaceChildren()
+  for(const text of [
+    over?lang('Parent ','前缀用量 ')+unit(forParent):lang('At limit ','上限用量 ')+unit(res.atLimit),
+    over?lang('Short by ','缺少 ')+unit(forParent-bytes):lang('One more ','再加一条 ')+unit(res.oneMore)]){
+    const tag=document.createElement('span')
+    tag.textContent=text
+    $('boundary').append(tag)
+  }
+  const full=Math.max(bytes,forParent,1)
+  $('shared').style.width=100*forParent/full+'%'
+  $('kids').style.width=100*forChildren/full+'%'
+  show('k1',lang('Parent ','前缀 ')+unit(forParent))
+  show('k2',lang('Children ','续写 ')+unit(forChildren))
+  show('k3',lang('Unused ','剩余 ')+unit(over?0:bytes-res.atLimit))
+  show('measured',supported?ids.join(' · '):lang('No matching pair of hardware rows','没有完全匹配的两组硬件记录'))
+  draw(p,t,k)
+}
+
+function judge(){
+  const c=capacity('q8',1023,2,96*MiB)
+  const cost=ledger('q8',1023,Array(guess).fill(2),96*MiB)
+  const ok=guess===c.maxForks
+  $('yes').setAttribute('aria-pressed',String(guess===13))
+  $('no').setAttribute('aria-pressed',String(guess===26))
+  show('fixedReceipt',lang('Stored retrieval · OK · ','检索回执通过 · ')+JSON.parse(data.sources[0].verify).receiptId)
+  show('judgment',ok?lang('Recalculation passes · ','复算通过 · ')+unit(cost.bytes):
+    lang('Rejected · ','复算拒绝 · ')+unit(cost.bytes)+' > 96 MiB')
+  $('judgment').classList.toggle('bad',!ok)
+}
+
+function source(){
+  const info=data.sources[$('source').selectedIndex]
+  show('body',info.text)
+  show('query',info.query)
+  show('raw',info.verify+'\n'+info.cite)
+  show('cmd',['npm ci --ignore-scripts --no-audit --no-fund','npm test','npm run verify',
+    ...['verify','cite'].map(op=>'npx --no-install knolo receipt '+op+' '+info.file+' --pack pack/files.v5')].join('\n'))
+}
+$('receipt').onclick=()=>{
+  const info=data.sources[$('source').selectedIndex]
+  const link=document.createElement('a')
+  link.download=info.card+'.receipt.json'
+  link.href=URL.createObjectURL(new Blob([info.raw],{type:'application/json'}))
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+$('source').onchange=source
+function refresh(){
+  document.documentElement.lang=zh?'zh':'en'
+  show('lang',zh?'English':'中文')
+  const current=$('source').selectedIndex
+  $('source').replaceChildren(...data.sources.map(s=>new Option(lang(...names[s.card]),s.card)))
+  $('source').selectedIndex=Math.max(0,current)
+  for(const item of document.querySelectorAll('[data-en]'))item.textContent=lang(item.dataset.en,item.dataset.zh)
+  update()
+  judge()
+  source()
+}
+$('lang').onclick=()=>{zh=!zh;refresh()}
+for(const key of ['budget','tokens','format','prefix'])$(key).oninput=update
+$('yes').onclick=()=>{guess=13;judge()}
+$('no').onclick=()=>{guess=26;judge()}
+$('left').onclick=()=>{$('prefix').value=1023;update()}
+$('right').onclick=()=>{$('prefix').value=1024;update()}
+$('reset').onclick=()=>{
+  $('format').value='q8'
+  $('prefix').value=1023
+  $('tokens').value=2
+  $('budget').value=96
+  update()
+}
+zh=location.hash==='#zh'
+refresh()
+
+</script>
+</body></html>

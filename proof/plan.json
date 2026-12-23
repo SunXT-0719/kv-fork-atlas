@@ -1,0 +1,69 @@
+{
+  "schema": "kv-fork-plan-v1",
+  "request": {
+    "mode": "max",
+    "format": "q8",
+    "prefix": 1023,
+    "budgetBytes": 100663296,
+    "tokens": 2
+  },
+  "profile": {
+    "layers": 32,
+    "heads": 4,
+    "headDim": 128,
+    "page": 64,
+    "group": 32
+  },
+  "accounting": "Live parent, private partial tails on write, unique KV tensor bytes only",
+  "caveat": "No guarantee of available memory, quality, latency or throughput.",
+  "page": {
+    "data": 2097152,
+    "scale": 131072,
+    "bias": 131072,
+    "pageBytes": 2359296
+  },
+  "result": {
+    "status": "BOUNDED",
+    "parentPages": 16,
+    "pagesPerFork": 2,
+    "maxForks": 13,
+    "atLimit": 99090432,
+    "oneMore": 103809024
+  },
+  "backing": {
+    "kind": "MATCHED_TENSOR_ROWS",
+    "rows": [
+      "edge-8-1023-13",
+      "edge-8-1023-14"
+    ],
+    "trace": "bench/observed.json",
+    "traceSha256": "c5e240b0e7bb0d1baed1bc2eb47455c2382e129fa849a2fc961235cc7ee98d74"
+  },
+  "retrieval": {
+    "sha256": "861733e8218f9b9fc45c1fd487571947905e66c04e1e94cfdf7f7c4e898549a4",
+    "stateRoot": "sha256-7866a24f40325d9007933713e4ac64bde628b2c168843a9860fe071e74d40574",
+    "links": [
+      {
+        "card": "capacity",
+        "query": "1023 1024 fork 96",
+        "objectId": "sha256-6d2f509d7009c80c8f2829513da1311d16acea52056a280a96fe4b1f007555ff",
+        "file": "proof/capacity.receipt.json",
+        "bundleSha256": "sha256-8add62767353e4051bb1e0e234d8f2c59c069a5d868a4a1cac8f40bb5d25ae60"
+      },
+      {
+        "card": "affine",
+        "query": "affine bias metadata groups",
+        "objectId": "sha256-262f10b7139fc112bbc68ee52bea826fa137e94720b6bbaf223d14f14e493c98",
+        "file": "proof/affine.receipt.json",
+        "bundleSha256": "sha256-6629073aada6291d398749217dcdce4cded793e921ce3c5064fb3f31b9bb151c"
+      },
+      {
+        "card": "limits",
+        "query": "GPU residency swap",
+        "objectId": "sha256-a639de691adef26dbb563cf9fec48e6c82e6c569e515f2e8e6ec5674abd8aa47",
+        "file": "proof/limits.receipt.json",
+        "bundleSha256": "sha256-90d95bb3dabc0585a5d87d5e8dc634df9e2c75f268bddef14424e448b1ec6238"
+      }
+    ]
+  }
+}

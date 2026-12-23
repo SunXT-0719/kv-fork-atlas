@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>KV Fork Atlas · Page budget lab</title>
+<style>/* style */</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 42 38" width="36" height="34"><path d="M6 17 V4 H36 M6 18 H36 M6 19 V33 H36" fill="none" stroke="currentColor" stroke-width="3"/><path d="M23 1h16v6H23zM19 15h13v6H19zM25 30h14v6H25z" fill="#087768"/></svg> KV Fork Atlas</div>
+  <div class="nav"><button type="button" id="lang">中文</button><a href="https://github.com/SunXT-0719/kv-fork-atlas">GitHub ↗</a></div>
+</header>
+<main>
+<section class="intro">
+  <small>01 / <span data-zh="分支预算" data-en="FORK BUDGET"></span></small>
+  <h1 data-zh="同样的缓存，能多留几条续写？" data-en="How many branches fit?"></h1>
+  <p data-en="Two prefixes can occupy the same 16 pages and leave very different room to grow. Compare 1,023 with 1,024 tokens." data-zh="同样占用 16 页的前缀，分叉后可能需要完全不同的空间。试试在 1023 和 1024 个词元之间切换。"></p>
+</section>
+<div class="lab">
+  <div class="controller">
+    <div class="line"><strong data-en="KV allowance" data-zh="KV 专用预算"></strong><button class="ghost" id="reset" data-en="Reset" data-zh="重置"></button></div>
+    <div class="selects"><label for="format" data-en="Format" data-zh="存储格式"></label><select id="format"><option value="q8">Q8</option><option value="q4">Q4</option><option value="bf16">BF16</option></select></div>
+    <div class="selects"><label for="budget" data-en="Budget · MiB" data-zh="预算 · MiB"></label><input id="budget" value="96" type="number" step="1" min="0" max="4096"></div>
+    <div class="selects"><label for="tokens" data-en="Tokens per child" data-zh="每条新增词元"></label><input id="tokens" value="2" type="number" step="1" min="1" max="4096"></div>
+    <div class="line"><label for="prefix" data-en="Prefix tokens" data-zh="前缀词元数"></label><output id="prefixLabel" for="prefix">1023</output></div>
+    <input id="prefix" value="1023" type="range" min="0" max="4096" step="1">
+    <div class="shortcuts"><button id="left">1023</button><button id="right">1024</button></div>
+  </div>
+  <div class="result" aria-live="polite">
+    <div id="invalid" role="alert" hidden></div>
+    <div id="answer">
+      <div class="line"><strong id="badge"></strong><span id="formatInfo"></span></div>
+      <div class="total"><output id="count"></output><span data-zh="条续写" data-en="branches"></span></div>
+      <p id="reason"></p>
+      <div class="tallies" id="boundary"></div>
+      <div class="meter" aria-hidden="true"><div id="shared"></div><div id="kids"></div></div>
+      <div class="key"><span id="k1"></span><span id="k2"></span><span id="k3"></span></div>
+      <div class="rowLabel" id="measured"></div>
+    </div>
+  </div>
+</div>
+<section class="explain">
+  <div><h2 data-en="What happens on the first write?" data-zh="第一次写入时会怎样？"></h2>
+  <p id="visualHint"></p></div>
+  <div class="pages" id="visual"></div>
+</section>
+<p class="scope" data-en="One synthetic M2 Pro profile. 32 layers · K and V · 4 KV heads · D128 · 64 slots per page · affine group size 32. The parent stays resident. Only live tensor bytes count. Weights, workspace and allocator overhead are excluded. Capacity in a real engine can differ." data-zh="单一 M2 Pro 合成配置，32 层，K 和 V，4 个 KV 头，维度 128，页长 64，仿射分组大小 32，原始前缀常驻。仅统计存活张量的字节数，不含权重、工作区及分配器开销。真实引擎的并发能力可能不同。"></p>
+<section class="desk">
+  <small>02 / <span data-en="RECEIPT DESK" data-zh="复核台"></span></small>
+  <h2 data-en="A valid receipt can travel with a wrong answer." data-zh="有效的检索回执也可能配上错误答案。"></h2>
+  <p data-en="Change the attached number below. The stored Knolo citation stays the same. A separate calculation catches the error." data-zh="切换下方答案，观察已保存的 Knolo 引用。它不会因为数字变化而失效，独立复算才能发现错误。"></p>
+  <div class="check">
+    <div><b data-en="Fixed request · Q8 / 1,023 + 2 / 96 MiB" data-zh="固定请求 · Q8 / 1023 + 2 / 96 MiB"></b>
+    <div class="choices"><button id="yes">13</button><button id="no">26</button></div></div>
+    <div class="verdict"><span id="fixedReceipt"></span><strong id="judgment"></strong></div>
+  </div>
+  <div class="line stack"><h3 data-en="Explore the six sources" data-zh="查看 6 份原始证据"></h3><select id="source" aria-label="Source card / 证据卡"></select></div>
+  <div class="doc">
+    <div class="line stack"><span id="query"></span><button id="receipt" data-en="Save receipt ↓" data-zh="保存回执 ↓"></button></div>
+    <details><summary data-en="Read the English source card" data-zh="阅读英文知识卡片"></summary><pre id="body"></pre></details>
+    <details><summary>knolo receipt verify + cite</summary><pre id="raw"></pre></details>
+    <p data-en="Captured CLI output. To verify the original files locally, run these commands inside the repository with Node 22.14 or newer." data-zh="下方命令会在本地重新验证原始文件。请在仓库目录中使用 Node 22.14 或更高版本。网页展示保存的命令输出。"></p>
+    <pre id="cmd"></pre>
+  </div>
+</section>
+</main>
+<footer><span>KV Fork Atlas / Apache-2.0</span><a href="https://github.com/SunXT-0719/kv-fork-atlas/blob/main/bench/observed.json" data-zh="实测记录 ↗" data-en="Tensor traces ↗"></a></footer>
+</div>
+<script>
+'use strict'
+/* engine */
+/* inputs */
+/* desk */
+</script>
+</body></html>
